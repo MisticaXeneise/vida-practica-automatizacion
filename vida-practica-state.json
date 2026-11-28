@@ -191,8 +191,8 @@
       "kind": "story",
       "asset_index": 8,
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17986721696898726"
     }
   },
   "publications": [
@@ -309,6 +309,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/V07_tres_reglas_que_alargan_tu_comida_v4_1080x1920.mp4",
       "media_id": "18417719764089221"
+    },
+    {
+      "key": "2026-11-28:story_1430",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "media_id": "17986721696898726"
     }
   ]
 }
