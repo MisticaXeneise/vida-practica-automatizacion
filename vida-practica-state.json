@@ -211,8 +211,8 @@
       "kind": "story",
       "asset_index": 0,
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18127780303920754"
     }
   },
   "publications": [
@@ -341,6 +341,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "media_id": "18126338728900420"
+    },
+    {
+      "key": "2026-11-29:story_2000",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
+      "media_id": "18127780303920754"
     }
   ]
 }
