@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 7,
-    "story": 0,
+    "story": 1,
     "carousel": 2
   },
   "reservations": {
@@ -223,6 +223,16 @@
       "asset": "01_Videos_profesionales/V08_el_domingo_que_ordena_tu_semana_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18137266165737339"
+    },
+    "2026-11-29:story_0900": {
+      "key": "2026-11-29:story_0900",
+      "date": "2026-11-29",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 1,
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
