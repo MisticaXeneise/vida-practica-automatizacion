@@ -1,0 +1,39 @@
+name: Validar piezas campaña Amazon
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/amazon_campaign_publisher.py"
+      - "editorial/amazon-campaign-schedule.json"
+      - ".github/workflows/validar-campana-amazon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas de render
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade "requests==2.32.5" "Pillow==11.3.0"
+      - name: Generar previsualización sin publicar
+        run: |
+          python scripts/amazon_campaign_publisher.py --slot reel_2030 --date 2026-12-05 --dry-run
+          python scripts/amazon_campaign_publisher.py --slot story_0900 --date 2026-12-01 --dry-run
+          python scripts/amazon_campaign_publisher.py --slot carousel_1900 --date 2026-12-01 --dry-run
+      - name: Guardar previsualizaciones
+        uses: actions/upload-artifact@v4
+        with:
+          name: previsualizaciones-amazon-kdp
+          path: build/amazon-preview/
+          if-no-files-found: error
+          retention-days: 7
