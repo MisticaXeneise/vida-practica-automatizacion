@@ -130,7 +130,7 @@ def publish(kind,urls,book,cfg):
     if str(acc.get("id"))!=ACCOUNT_ID or acc.get("username","").lower()!=USERNAME:
         raise RuntimeError("El token no corresponde a @vidapractica_hoy.")
     cta=cfg["cta"]; disclosure=cfg["disclosure"]
-    caption=f"{book['title']}\\n\\n{book['content_angle']}\\n\\n{cta}\\n{disclosure}\\n\\n#ElArteDeEmprender #VidaPractica #EmprenderDesdeCasa"
+    caption=f"{book['title']}\n\n{book['content_angle']}\n\n{cta}\n{disclosure}\n\n#ElArteDeEmprender #VidaPractica #EmprenderDesdeCasa"
     if kind=="reel": params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     elif kind=="story": params={"media_type":"STORIES","image_url":urls[0]}
     else:
@@ -158,7 +158,7 @@ def main():
     is_due=cfg.get("enabled") and due(a.slot,day,cfg)
     output=os.getenv("GITHUB_OUTPUT")
     if output:
-        with open(output,"a",encoding="utf-8") as f: f.write(f"due={'true' if is_due and not a.dry_run else 'false'}\\n")
+        with open(output,"a",encoding="utf-8") as f: f.write(f"due={'true' if is_due and not a.dry_run else 'false'}\n")
     if not is_due and not a.dry_run:
         print("AMAZON_NO_DUE: el slot queda para la línea habitual.")
         return
