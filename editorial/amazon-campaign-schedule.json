@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "brand": "Vida Práctica",
+  "line": "El Arte de Emprender",
+  "enabled": true,
+  "publishing_mode": "scheduled_existing_slots_only",
+  "destination": "https://is.gd/VidaPracticaHoy",
+  "disclosure": "Enlace de afiliado / publicidad cuando corresponda.",
+  "cta": "Encontrá el libro en el enlace de la bio.",
+  "cadence": {
+    "reel": { "frequency": "weekly", "slot": "reel_2030", "weekday": "saturday" },
+    "stories": [
+      { "frequency": "weekly", "slot": "story_0900", "weekday": "tuesday", "sequence": "question" },
+      { "frequency": "weekly", "slot": "story_1730", "weekday": "friday", "sequence": "recommendation" }
+    ],
+    "carousel": { "frequency": "every_15_days", "slot": "carousel_1900", "anchor_date": "2026-12-01" }
+  },
+  "books": [
+    {
+      "id": "velas",
+      "title": "El Arte de Hacer Velas",
+      "amazon_url": "https://www.amazon.com/-/es/gp/product/B0FNLRRZJY",
+      "cover": "editorial/portadas/libro-1-el-arte-de-hacer-velas.jpg",
+      "content_angle": "Materiales, ceras, pabilos, fragancias y primeros proyectos."
+    },
+    {
+      "id": "jabones",
+      "title": "El Arte de Hacer Jabones Artesanales",
+      "amazon_url": "https://www.amazon.com/-/es/gp/product/B0GX2RZYF2",
+      "cover": "editorial/portadas/libro-2-el-arte-de-hacer-jabones-artesanales.jpg",
+      "content_angle": "De hobby a producto: proceso, costos, marca y venta."
+    },
+    {
+      "id": "cosmetica-natural",
+      "title": "El Arte de la Cosmética Natural",
+      "amazon_url": "https://www.amazon.com/-/es/gp/product/B0GX2YKW9R",
+      "cover": "editorial/portadas/libro-3-el-arte-de-la-cosmetica-natural.jpg",
+      "content_angle": "Materias primas, formulación, higiene, conservación y organización."
+    },
+    {
+      "id": "cosmetica-natural-ii",
+      "title": "El Arte de la Cosmética Natural II",
+      "amazon_url": "https://www.amazon.com/gp/product/B0HN82LGM1",
+      "cover": "editorial/portadas/libro-4-el-arte-de-la-cosmetica-natural-ii.jpg",
+      "content_angle": "Formulación avanzada, estabilidad, pruebas y escalado profesional."
+    }
+  ],
+  "editorial_rules": {
+    "hotmart_remains_primary": true,
+    "never_mix_hotmart_and_amazon_cta_in_same_post": true,
+    "use_authentic_cover_assets_only": true,
+    "rotate_books_in_order": ["velas", "jabones", "cosmetica-natural", "cosmetica-natural-ii"],
+    "value_first": true,
+    "no_income_or_sales_guarantees": true,
+    "do_not_add_or_modify_existing_posting_times": true,
+    "do_not_reset_hotmart_publication_state": true
+  },
+  "status": {
+    "covers_verified_by_user": true,
+    "covers_present_in_repository": true,
+    "publishing_automation_integrated": false,
+    "live_publication_enabled": false
+  }
+}
