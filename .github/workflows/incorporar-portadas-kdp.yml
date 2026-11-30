@@ -1,6 +1,10 @@
 name: Incorporar portadas KDP de Vida Practica
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/incorporar-portadas-kdp.yml"
   workflow_dispatch:
 
 permissions:
