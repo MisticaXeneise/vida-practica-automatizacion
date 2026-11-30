@@ -9,7 +9,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 from vida_practica_github_state import GitHubState
-from vida_practica_state import reserve, mark_published
+from vida_practica_state import mark_published
 
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG=ROOT/"editorial/amazon-campaign-schedule.json"
@@ -191,7 +191,9 @@ def main():
     else:
         files=[make_graphic(book,"carousel",work/f"{a.date}-{a.slot}-{i}.jpg",i) for i in range(5)]
     urls=[upload(f,kind,a.slot,a.date) for f in files]
-    reservation=reserve(state,date=a.date,slot=a.slot,kind=kind,asset_index=len(previous),asset="amazon:"+book["id"])
+    reservation={"key":key,"date":a.date,"slot":a.slot,"kind":kind,"asset_index":len(previous),"asset":"amazon:"+book["id"],"status":"reserved","media_id":None}
+    state.setdefault("reservations",{})[key]=reservation
+    # No tocar last_index: pertenece a la rotación diaria de Hotmart.
     store.save(state,sha)
     print("RESERVA AMAZON GUARDADA: "+reservation["key"])
     media_id=publish(kind,urls,book,cfg)
