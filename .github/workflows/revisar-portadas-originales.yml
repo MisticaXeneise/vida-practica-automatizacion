@@ -1,0 +1,58 @@
+name: Revisar portadas originales de Vida Practica
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/revisar-portadas-originales.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar archivos de la carpeta compartida
+        shell: bash
+        run: |
+          python -m pip install --upgrade "gdown==6.1.0" pillow
+          mkdir -p drive-originales
+          gdown "https://drive.google.com/drive/folders/1tT0YqhMS8T0Z9V8aX43N3tecir3MuewE" --folder --remaining-ok -O drive-originales
+      - name: Identificar imágenes grandes y revisar calidad
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          rows = []
+          for p in Path("drive-originales").rglob("*"):
+              if not p.is_file():
+                  continue
+              try:
+                  with Image.open(p) as im:
+                      w, h = im.size
+                      rows.append((w*h, f"{p.name} | {im.format} | {w}x{h} | {p.stat().st_size} bytes"))
+              except Exception:
+                  pass
+          rows.sort(reverse=True)
+          Path("informe-imagenes.txt").write_text(
+              "\n".join(line for _, line in rows) + ("\n" if rows else "No se encontraron imágenes descargables.\n"),
+              encoding="utf-8"
+          )
+          print(Path("informe-imagenes.txt").read_text(encoding="utf-8"))
+          PY
+      - name: Guardar originales e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portadas-originales-drive
+          path: |
+            drive-originales/
+            informe-imagenes.txt
+          if-no-files-found: warn
+          retention-days: 7
