@@ -68,7 +68,7 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_SECRET }}
           INSTAGRAM_TOKEN: ${{ secrets.VIDA_PRACTICA_INSTAGRAM_TOKEN }}
           META_GRAPH_VERSION: "v27.0"
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.modo == 'dry_run'
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
             case "$SCHEDULE_CRON" in
@@ -85,7 +85,9 @@ jobs:
           else
             SLOT="$MANUAL_SLOT"
           fi
-          python scripts/amazon_campaign_publisher.py --slot "$SLOT"
+          args=(--slot "$SLOT")
+          if [ "$EVENT_NAME" != "schedule" ]; then args+=(--dry-run); fi
+          python scripts/amazon_campaign_publisher.py "${args[@]}"
       - name: Ejecutar publicador integrado
         if: steps.amazon.outputs.due != 'true'
         env:
