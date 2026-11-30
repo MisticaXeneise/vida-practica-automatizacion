@@ -155,11 +155,11 @@ def main():
     a=p.parse_args()
     cfg=json.loads(CONFIG.read_text(encoding="utf-8"))
     day=date.fromisoformat(a.date)
-    is_due=cfg.get("enabled") and (a.dry_run or due(a.slot,day,cfg))
+    is_due=cfg.get("enabled") and due(a.slot,day,cfg)
     output=os.getenv("GITHUB_OUTPUT")
     if output:
-        with open(output,"a",encoding="utf-8") as f: f.write(f"due={'true' if is_due else 'false'}\\n")
-    if not is_due:
+        with open(output,"a",encoding="utf-8") as f: f.write(f"due={'true' if is_due and not a.dry_run else 'false'}\\n")
+    if not is_due and not a.dry_run:
         print("AMAZON_NO_DUE: el slot queda para la línea habitual.")
         return
     if a.dry_run:
