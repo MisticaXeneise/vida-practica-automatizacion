@@ -61,7 +61,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           MANUAL_SLOT: ${{ inputs.slot }}
-          GITHUB_OUTPUT: ${{ github.output }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_CLOUD_NAME }}
@@ -69,7 +68,7 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_SECRET }}
           INSTAGRAM_TOKEN: ${{ secrets.VIDA_PRACTICA_INSTAGRAM_TOKEN }}
           META_GRAPH_VERSION: "v27.0"
-        if: steps.amazon.outputs.due != 'true'
+        if: github.event_name == 'schedule'
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
             case "$SCHEDULE_CRON" in
@@ -88,6 +87,7 @@ jobs:
           fi
           python scripts/amazon_campaign_publisher.py --slot "$SLOT"
       - name: Ejecutar publicador integrado
+        if: steps.amazon.outputs.due != 'true'
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
