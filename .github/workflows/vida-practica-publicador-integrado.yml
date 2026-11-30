@@ -51,7 +51,42 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar dependencias
-        run: python -m pip install --upgrade "gdown==6.1.0" "requests==2.32.5" "Pillow==11.3.0"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade "gdown==6.1.0" "requests==2.32.5" "Pillow==11.3.0"
+      - name: Evaluar y publicar campaña Amazon (si corresponde)
+        id: amazon
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+          GITHUB_OUTPUT: ${{ github.output }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_SECRET }}
+          INSTAGRAM_TOKEN: ${{ secrets.VIDA_PRACTICA_INSTAGRAM_TOKEN }}
+          META_GRAPH_VERSION: "v27.0"
+        if: steps.amazon.outputs.due != 'true'
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            case "$SCHEDULE_CRON" in
+              "7 12 * * *") SLOT="story_0900" ;;
+              "37 14 * * *") SLOT="story_1130" ;;
+              "37 15 * * *") SLOT="reel_1230" ;;
+              "37 17 * * *") SLOT="story_1430" ;;
+              "37 20 * * *") SLOT="story_1730" ;;
+              "7 22 * * *") SLOT="carousel_1900" ;;
+              "7 23 * * *") SLOT="story_2000" ;;
+              "37 23 * * *") SLOT="reel_2030" ;;
+              *) echo "Horario programado desconocido: $SCHEDULE_CRON"; exit 1 ;;
+            esac
+          else
+            SLOT="$MANUAL_SLOT"
+          fi
+          python scripts/amazon_campaign_publisher.py --slot "$SLOT"
       - name: Ejecutar publicador integrado
         env:
           EVENT_NAME: ${{ github.event_name }}
