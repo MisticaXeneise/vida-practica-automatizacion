@@ -67,8 +67,12 @@ def make_graphic(book, kind, out, sequence=0):
         centered(d,"EL ARTE DE EMPRENDER",105,font(BOLD,44),navy)
         centered(d,book["title"],190,font(BOLD,40),navy)
         fit_cover(im,cover,top,cover_h)
-        centered(d,"Ideas, técnicas y pasos para empezar.",1190,font(BOLD,37),navy)
-        centered(d,"Conocé la colección completa",1290,font(FONT,34),navy)
+        if sequence==0:
+            centered(d,"¿PENSASTE EN CREAR ALGO PROPIO?",1190,font(BOLD,36),navy)
+            centered(d,"Empezá por aprender una técnica.",1290,font(FONT,32),navy)
+        else:
+            centered(d,"UNA GUÍA PARA DAR LOS PRIMEROS PASOS",1190,font(BOLD,34),navy)
+            centered(d,book["content_angle"],1290,font(FONT,29),navy)
         d.rounded_rectangle((90,1510,990,1690),radius=34,fill=(255,211,54))
         centered(d,"ENCONTRÁ EL LIBRO",1555,font(BOLD,42),navy)
         centered(d,"EN EL ENLACE DE LA BIO",1615,font(BOLD,36),navy)
@@ -187,7 +191,9 @@ def main():
     if kind=="reel":
         files=[make_reel(book,work/f"{a.date}-{a.slot}.mp4")]
     elif kind=="story":
-        files=[make_graphic(book,"story",work/f"{a.date}-{a.slot}.jpg")]
+        story_items=cfg["cadence"]["stories"]
+        story_index=next((i for i,x in enumerate(story_items) if x["slot"]==a.slot),0)
+        files=[make_graphic(book,"story",work/f"{a.date}-{a.slot}.jpg",story_index)]
     else:
         files=[make_graphic(book,"carousel",work/f"{a.date}-{a.slot}-{i}.jpg",i) for i in range(5)]
     urls=[upload(f,kind,a.slot,a.date) for f in files]
