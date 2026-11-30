@@ -1,0 +1,78 @@
+name: Probar descarga de portadas Amazon
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/probar-portadas-amazon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar-portadas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar las cuatro portadas públicas
+        id: descarga
+        shell: bash
+        run: |
+          set +e
+          python -m pip install --upgrade "gdown==6.1.0" pillow
+          mkdir -p portadas
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from PIL import Image
+
+          files = [
+              ("libro-1-el-arte-de-hacer-velas", "1fNKt0AoMKlYWieadG_4z7r8gEPN60El_"),
+              ("libro-2-el-arte-de-hacer-jabones-artesanales", "1FMwAFNmCCQ3ewK_5flTMzWxfmlNqrv7D"),
+              ("libro-3-el-arte-de-la-cosmetica-natural", "1AdlJwTJyiB5bStdaax5Fpv_7jqXc_Klw"),
+              ("libro-4-el-arte-de-la-cosmetica-natural-ii", "1wAgjbs0B0UmcwFkwCK-wjyr_V8t12ozf"),
+          ]
+
+          report = []
+          for name, file_id in files:
+              target = Path("portadas") / f"{name}.jpg"
+              url = f"https://drive.google.com/uc?id={file_id}"
+              result = subprocess.run(
+                  ["gdown", url, "-O", str(target), "--quiet"],
+                  text=True, capture_output=True
+              )
+              if result.returncode != 0 or not target.exists() or target.stat().st_size == 0:
+                  report.append(f"ERROR | {name} | No se pudo descargar desde Drive")
+                  target.unlink(missing_ok=True)
+                  continue
+              try:
+                  with Image.open(target) as img:
+                      img.verify()
+                  with Image.open(target) as img:
+                      report.append(
+                          f"OK | {name} | {img.format} | {img.width}x{img.height} | {target.stat().st_size} bytes"
+                      )
+                      target.rename(target.with_suffix("." + (img.format or "jpg").lower()))
+              except Exception as exc:
+                  report.append(f"ERROR | {name} | El archivo descargado no es una imagen válida: {exc}")
+                  target.unlink(missing_ok=True)
+
+          Path("informe-portadas.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+          print("\n".join(report))
+          PY
+
+      - name: Guardar informe y originales descargados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-portadas-amazon
+          path: |
+            portadas/
+            informe-portadas.txt
+          if-no-files-found: warn
+          retention-days: 7
