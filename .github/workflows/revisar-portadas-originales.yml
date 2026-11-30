@@ -22,7 +22,7 @@ jobs:
         run: |
           python -m pip install --upgrade "gdown==6.1.0" pillow
           mkdir -p drive-originales
-          gdown "https://drive.google.com/drive/folders/1tT0YqhMS8T0Z9V8aX43N3tecir3MuewE" --folder --remaining-ok -O drive-originales
+          gdown "https://drive.google.com/drive/folders/1tT0YqhMS8T0Z9V8aX43N3tecir3MuewE" --folder -O drive-originales
       - name: Identificar imágenes grandes y revisar calidad
         shell: bash
         run: |
