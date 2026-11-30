@@ -1,0 +1,27 @@
+name: Auditar inventario de materiales de Vida Práctica
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_drive_inventory.py"
+      - ".github/workflows/auditar-inventario-drive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar índice público de Drive
+        run: |
+          python -m pip install --upgrade "gdown==6.1.0"
+          gdown "https://drive.google.com/drive/folders/1MhixQwZ-4yvWv3jRH6wwS4A0JCI1Fo9J" --folder --json --quiet > drive-index.json
+      - name: Mostrar nombres de materiales
+        run: python tools/audit_drive_inventory.py
