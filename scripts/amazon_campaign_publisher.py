@@ -72,6 +72,7 @@ def make_graphic(book, kind, out, sequence=0):
         d.rounded_rectangle((90,1510,990,1690),radius=34,fill=(255,211,54))
         centered(d,"ENCONTRÁ EL LIBRO",1555,font(BOLD,42),navy)
         centered(d,"EN EL ENLACE DE LA BIO",1615,font(BOLD,36),navy)
+        centered(d,"Publicidad / enlace de afiliado",1725,font(FONT,22),navy)
         centered(d,"@vidapractica_hoy",1780,font(FONT,26),navy)
     else:
         headings=[
@@ -92,7 +93,7 @@ def make_graphic(book, kind, out, sequence=0):
 
 def make_reel(book,out):
     still=out.with_suffix(".jpg")
-    make_graphic(book,"carousel",still,0)
+    make_graphic(book,"story",still,0)
     # Movimiento suave sobre la pieza editorial, sin voz ni música.
     subprocess.run(["ffmpeg","-y","-loop","1","-i",str(still),"-t","20","-vf",
       "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,zoompan=z='min(zoom+0.0005,1.08)':d=500:s=1080x1920:fps=25,format=yuv420p",
@@ -150,15 +151,26 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--slot",required=True)
     p.add_argument("--date",default=datetime.now(TZ).date().isoformat())
+    p.add_argument("--dry-run",action="store_true")
     a=p.parse_args()
     cfg=json.loads(CONFIG.read_text(encoding="utf-8"))
     day=date.fromisoformat(a.date)
-    is_due=cfg.get("enabled") and due(a.slot,day,cfg)
+    is_due=cfg.get("enabled") and (a.dry_run or due(a.slot,day,cfg))
     output=os.getenv("GITHUB_OUTPUT")
     if output:
         with open(output,"a",encoding="utf-8") as f: f.write(f"due={'true' if is_due else 'false'}\\n")
     if not is_due:
         print("AMAZON_NO_DUE: el slot queda para la línea habitual.")
+        return
+    if a.dry_run:
+        book=cfg["books"][0]
+        kind="reel" if a.slot==cfg["cadence"]["reel"]["slot"] else ("carousel" if a.slot==cfg["cadence"]["carousel"]["slot"] else "story")
+        work=ROOT/"build"/"amazon-preview"; work.mkdir(parents=True,exist_ok=True)
+        if kind=="reel": files=[make_reel(book,work/f"{a.date}-{a.slot}.mp4")]
+        elif kind=="story": files=[make_graphic(book,"story",work/f"{a.date}-{a.slot}.jpg")]
+        else: files=[make_graphic(book,"carousel",work/f"{a.date}-{a.slot}-{i}.jpg",i) for i in range(5)]
+        print(f"DRY_RUN_OK: {kind}; {len(files)} archivo(s) generado(s); sin Cloudinary, reservas ni publicación.")
+        for f in files: print(f"ASSET: {f.relative_to(ROOT)} ({f.stat().st_size} bytes)")
         return
     required=["GITHUB_TOKEN","GITHUB_REPOSITORY","CLOUDINARY_CLOUD_NAME","CLOUDINARY_API_KEY","CLOUDINARY_API_SECRET","INSTAGRAM_TOKEN"]
     missing=[x for x in required if not os.getenv(x)]
