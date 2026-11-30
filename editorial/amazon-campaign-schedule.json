@@ -58,7 +58,7 @@
   "status": {
     "covers_verified_by_user": true,
     "covers_present_in_repository": true,
-    "publishing_automation_integrated": false,
-    "live_publication_enabled": false
+    "publishing_automation_integrated": true,
+    "live_publication_enabled": true
   }
 }
