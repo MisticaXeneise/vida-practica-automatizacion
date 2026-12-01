@@ -21,6 +21,9 @@ permissions:
 
 jobs:
   publicar-reel-amazon:
+    concurrency:
+      group: vida-practica-state-store
+      cancel-in-progress: false
     if: ${{ inputs.confirmar_publicacion == 'si' }}
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +47,7 @@ jobs:
         run: |
           DAY="${{ inputs.fecha }}"
           if [ -z "$DAY" ]; then DAY="$(TZ=America/Argentina/Buenos_Aires date +%F)"; fi
-          python scripts/amazon_campaign_publisher.py --slot reel_2030 --date "$DAY" --publish-now
+          python scripts/amazon_campaign_publisher.py --slot reel_2030 --date "$DAY" --publish-now --state-slot amazon_reel_manual
       - name: Resumen
         if: always()
         run: echo "Flujo manual Amazon Reel finalizado. Verificar el paso de publicación y el ID de Instagram en los registros.";
