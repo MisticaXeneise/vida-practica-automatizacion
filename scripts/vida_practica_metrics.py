@@ -73,6 +73,15 @@ def main():
     store.save(state, sha)
     print("MÉTRICAS GUARDADAS")
     print(json.dumps(entry, ensure_ascii=False, indent=2))
+    print("\\nRESUMEN ACUMULADO POR LÍNEA")
+    columns = ("reach", "plays", "saves", "shares", "follows", "profile_visits", "link_clicks", "sales")
+    print("| Línea | " + " | ".join(columns) + " | Comisión USD |")
+    print("|---|" + "---:|" * len(columns) + "---:|")
+    for platform in ("hotmart", "amazon"):
+        rows = [x for x in state.get("metrics", []) if x.get("platform") == platform]
+        totals = [sum(x.get(name) or 0 for x in rows) for name in columns]
+        revenue = sum(x.get("revenue_usd") or 0 for x in rows)
+        print("| " + platform.title() + " | " + " | ".join(str(x) for x in totals) + f" | {revenue:.2f} |")
 
 if __name__ == "__main__":
     try:
