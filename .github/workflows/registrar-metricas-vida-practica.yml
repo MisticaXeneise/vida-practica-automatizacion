@@ -1,0 +1,119 @@
+name: Registrar métricas de Vida Práctica
+
+on:
+  workflow_dispatch:
+    inputs:
+      publication_date:
+        description: "Fecha de publicación (AAAA-MM-DD)"
+        required: true
+        type: string
+      slot:
+        description: "Slot exacto publicado (por ejemplo reel_1230)"
+        required: true
+        type: string
+      platform:
+        description: "Línea de afiliación"
+        required: true
+        type: choice
+        options: [hotmart, amazon]
+      reach:
+        description: "Alcance de Instagram"
+        required: false
+        type: string
+      plays:
+        description: "Reproducciones"
+        required: false
+        type: string
+      likes:
+        description: "Me gusta"
+        required: false
+        type: string
+      comments:
+        description: "Comentarios"
+        required: false
+        type: string
+      saves:
+        description: "Guardados"
+        required: false
+        type: string
+      shares:
+        description: "Compartidos"
+        required: false
+        type: string
+      follows:
+        description: "Seguidores obtenidos"
+        required: false
+        type: string
+      profile_visits:
+        description: "Visitas al perfil"
+        required: false
+        type: string
+      link_clicks:
+        description: "Clics del enlace según panel afiliado"
+        required: false
+        type: string
+      sales:
+        description: "Ventas atribuidas"
+        required: false
+        type: string
+      revenue_usd:
+        description: "Comisión/ingreso en USD"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vida-practica-state-store
+  cancel-in-progress: false
+
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Registrar métricas de la publicación confirmada
+        env:
+          PUBLICATION_DATE: ${{ inputs.publication_date }}
+          SLOT: ${{ inputs.slot }}
+          PLATFORM: ${{ inputs.platform }}
+          REACH: ${{ inputs.reach }}
+          PLAYS: ${{ inputs.plays }}
+          LIKES: ${{ inputs.likes }}
+          COMMENTS: ${{ inputs.comments }}
+          SAVES: ${{ inputs.saves }}
+          SHARES: ${{ inputs.shares }}
+          FOLLOWS: ${{ inputs.follows }}
+          PROFILE_VISITS: ${{ inputs.profile_visits }}
+          LINK_CLICKS: ${{ inputs.link_clicks }}
+          SALES: ${{ inputs.sales }}
+          REVENUE_USD: ${{ inputs.revenue_usd }}
+        run: |
+          args=(--date "$PUBLICATION_DATE" --slot "$SLOT" --platform "$PLATFORM")
+          for field in reach plays likes comments saves shares follows profile_visits link_clicks sales; do
+            var=$(echo "$field" | tr '[:lower:]' '[:upper:]')
+            value="${!var}"
+            if [ -n "$value" ]; then
+              flag=$(echo "$field" | tr '_' '-')
+              args+=(--"$flag" "$value")
+            fi
+          done
+          if [ -n "$REVENUE_USD" ]; then args+=(--revenue-usd "$REVENUE_USD"); fi
+          python scripts/vida_practica_metrics.py "${args[@]}"
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo "## Vida Práctica — registro de métricas"
+            echo ""
+            echo "El registro no modifica ni vuelve a publicar contenido."
+            echo "Los datos se guardan en la rama persistente vida-practica-state."
+          } >> "$GITHUB_STEP_SUMMARY"
