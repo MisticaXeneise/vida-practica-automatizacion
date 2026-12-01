@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 0,
-    "story": 7,
+    "story": 8,
     "carousel": 0
   },
   "reservations": {
@@ -339,6 +339,16 @@
       "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
       "status": "published",
       "media_id": "17900187330682884"
+    },
+    "2026-12-01:story_1430": {
+      "key": "2026-12-01:story_1430",
+      "date": "2026-12-01",
+      "slot": "story_1430",
+      "kind": "story",
+      "asset_index": 8,
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
