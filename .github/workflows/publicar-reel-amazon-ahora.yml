@@ -1,0 +1,51 @@
+name: Publicar Reel Amazon ahora
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar_publicacion:
+        description: "Confirmo publicar ahora un Reel Amazon en @vidapractica_hoy"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "si"
+        default: "no"
+      fecha:
+        description: "Fecha local YYYY-MM-DD (vacío = hoy en Argentina)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publicar-reel-amazon:
+    if: ${{ inputs.confirmar_publicacion == 'si' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade "requests==2.32.5" "Pillow==11.3.0"
+      - name: Publicar únicamente el Reel Amazon
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          DAY="${{ inputs.fecha }}"
+          if [ -z "$DAY" ]; then DAY="$(TZ=America/Argentina/Buenos_Aires date +%F)"; fi
+          python scripts/amazon_campaign_publisher.py --slot reel_2030 --date "$DAY" --publish-now
+      - name: Resumen
+        if: always()
+        run: echo "Flujo manual Amazon Reel finalizado. Verificar el paso de publicación y el ID de Instagram en los registros.";
+  
