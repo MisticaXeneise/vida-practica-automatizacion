@@ -22,8 +22,10 @@ BOLD="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 def due(slot, day, cfg):
     c=cfg["cadence"]
-    if slot==c["reel"]["slot"]:
-        return day.strftime("%A").lower()==c["reel"]["weekday"]
+    reels=[c["reel"], *c.get("additional_reels",[])]
+    for reel in reels:
+        if slot==reel["slot"]:
+            return day.strftime("%A").lower()==reel["weekday"]
     stories=c.get("stories",[])
     if slot in [x["slot"] for x in stories]:
         return any(x["slot"]==slot and day.strftime("%A").lower()==x["weekday"] for x in stories)
@@ -36,7 +38,7 @@ def due(slot, day, cfg):
 
 def kind_for_slot(slot,cfg):
     cadence=cfg["cadence"]
-    if slot==cadence["reel"]["slot"]: return "reel"
+    if slot in [x["slot"] for x in [cadence["reel"], *cadence.get("additional_reels",[])]]: return "reel"
     if any(x["slot"]==slot for x in cadence.get("stories",[])): return "story"
     carousel=cadence.get("carousel")
     if carousel and slot==carousel["slot"]: return "carousel"
