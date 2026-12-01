@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "scripts/vida_practica_publisher.py"
+      - "scripts/vida_practica_metrics.py"
       - ".github/workflows/validar-hotmart-publicador.yml"
   pull_request:
     paths:
@@ -62,5 +63,23 @@ jobs:
               streams = json.loads(probe.stdout)["streams"]
               assert any(x.get("codec_type") == "video" and x.get("width") == 1080 and x.get("height") == 1920 for x in streams)
               assert any(x.get("codec_type") == "audio" and x.get("codec_name") == "aac" for x in streams)
-          print("OK: 10 captions optimizados, 4 grupos de hashtags y Story vertical con audio AAC original.")
+          import vida_practica_metrics as metrics
+          sample = {"publications": [{"key": "2026-12-01:reel_1230", "kind": "reel",
+                                     "asset": "reel-demo.mp4", "media_id": "123"}]}
+          values = {name: None for name in metrics.METRIC_FIELDS}
+          values.update({"reach": "120", "saves": "8", "shares": "4"})
+          saved = metrics.record_metrics(sample, date="2026-12-01", slot="reel_1230",
+                                         platform="hotmart", values=values)
+          assert saved["reach"] == 120 and saved["saves"] == 8
+          values["reach"] = "150"
+          metrics.record_metrics(sample, date="2026-12-01", slot="reel_1230",
+                                 platform="hotmart", values=values)
+          assert len(sample["metrics"]) == 1 and sample["metrics"][0]["reach"] == 150
+          try:
+              metrics.record_metrics(sample, date="2026-12-01", slot="reel_1230",
+                                     platform="amazon", values=values)
+              raise AssertionError("Se aceptó una plataforma incorrecta.")
+          except ValueError:
+              pass
+          print("OK: captions, Story con audio AAC y registro/actualización de métricas sin duplicados.")
           PY
