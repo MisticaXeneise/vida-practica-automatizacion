@@ -37,10 +37,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
-          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.VIDA_PRACTICA_CLOUDINARY_API_SECRET }}
+          INSTAGRAM_TOKEN: ${{ secrets.VIDA_PRACTICA_INSTAGRAM_TOKEN }}
         run: |
           DAY="${{ inputs.fecha }}"
           if [ -z "$DAY" ]; then DAY="$(TZ=America/Argentina/Buenos_Aires date +%F)"; fi
