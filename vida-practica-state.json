@@ -377,8 +377,8 @@
       "kind": "story",
       "asset_index": 0,
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18088756817330070"
     }
   },
   "publications": [
@@ -609,6 +609,12 @@
       "kind": "carousel",
       "asset": "amazon:velas",
       "media_id": "18023225627956856"
+    },
+    {
+      "key": "2026-12-01:story_2000",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
+      "media_id": "18088756817330070"
     }
   ]
 }
