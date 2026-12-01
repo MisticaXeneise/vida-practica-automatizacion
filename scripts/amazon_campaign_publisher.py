@@ -187,7 +187,7 @@ def publish(kind,urls,book,cfg):
       "cosmetica-natural-ii":["#FormulacionCosmetica","#SkincareBusiness","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"]
     }
     tags=" ".join(hashtag_sets.get(book["id"],["#HechoAMano","#DIYBusiness","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"]))
-    caption=f"{book['title']}\\n\\n{book['content_angle']}\\nIdeas y aprendizaje para emprender desde casa, en México y en la comunidad latina de Estados Unidos.\\n\\n{cta}\\n{disclosure}\\n\\n{tags}"
+    caption=f"{book['title']}\n\n{book['content_angle']}\nIdeas y aprendizaje para emprender desde casa, en México y en la comunidad latina de Estados Unidos.\n\n{cta}\n{disclosure}\n\n{tags}"
     if kind=="reel": params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     elif kind=="story": params={"media_type":"STORIES","image_url":urls[0]}
     else:
