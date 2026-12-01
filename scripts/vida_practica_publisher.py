@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publicador transaccional de Vida Practica para Instagram."""
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, subprocess, sys, time, math, struct, wave
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 from zoneinfo import ZoneInfo
@@ -86,17 +86,63 @@ def add_story_cta(path):
         draw.text(((1080-(box[2]-box[0]))/2,y),text,font=font,fill=(20,35,55))
     image.save(path,quality=95,optimize=True)
 
+
+def make_story_video(image_path):
+    """Convierte la historia estática en video vertical con música instrumental original."""
+    audio_path=Path(image_path).with_suffix(".wav")
+    video_path=Path(image_path).with_suffix(".mp4")
+    sample_rate=22050
+    duration=15
+    total=sample_rate*duration
+    progression=[(60,64,67),(55,59,62),(57,60,64),(53,57,60)]
+    samples=[0.0]*total
+    for step in range(duration*2):
+        chord=progression[(step//8)%len(progression)]
+        note=chord[step%3]+(12 if step%4==3 else 0)
+        freq=440.0*2**((note-69)/12)
+        start=int(step*0.5*sample_rate)
+        length=min(int(0.46*sample_rate),total-start)
+        for j in range(length):
+            t=j/sample_rate
+            env=math.exp(-5.5*t)*(1-math.exp(-85*t))
+            samples[start+j]+=0.12*env*(math.sin(2*math.pi*freq*t)+0.22*math.sin(4*math.pi*freq*t))
+    for bar,chord in enumerate(progression*2):
+        start=bar*2*sample_rate
+        if start>=total: break
+        note=chord[0]-12
+        freq=440.0*2**((note-69)/12)
+        for j in range(min(2*sample_rate,total-start)):
+            t=j/sample_rate
+            samples[start+j]+=0.055*math.exp(-2.4*t)*math.sin(2*math.pi*freq*t)
+    peak=max(max(samples),-min(samples),1e-9)
+    gain=min(1.0,0.82/peak)
+    with wave.open(str(audio_path),"wb") as wav:
+        wav.setnchannels(1); wav.setsampwidth(2); wav.setframerate(sample_rate)
+        frames=bytearray()
+        for i,value in enumerate(samples):
+            fade=min(1.0,i/(sample_rate*0.35),(total-1-i)/(sample_rate*0.8))
+            frames.extend(struct.pack("<h",int(max(-1,min(1,value*gain*max(0,fade)))*32767)))
+        wav.writeframes(frames)
+    subprocess.run(["ffmpeg","-y","-loop","1","-framerate","30","-i",str(image_path),"-i",str(audio_path),
+        "-t",str(duration),"-vf","scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
+        "-r","30","-c:v","libx264","-profile:v","high","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k",
+        "-ar","44100","-shortest","-movflags","+faststart",str(video_path)],check=True,
+        stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    if not video_path.is_file() or video_path.stat().st_size<30000:
+        raise RuntimeError("No se pudo generar la historia en video con música.")
+    return video_path
+
 def cloudinary_upload(path, kind, date, slot, index):
     cloud,key,secret=(os.environ[x] for x in ["CLOUDINARY_CLOUD_NAME","CLOUDINARY_API_KEY","CLOUDINARY_API_SECRET"])
-    folder={"reel":"reels","story":"stories","carousel":"carousels"}[kind]
-    resource="video" if kind=="reel" else "image"
+    folder={"reel":"reels","story":"stories","story_video":"stories","carousel":"carousels"}[kind]
+    resource="video" if kind in ("reel","story_video") else "image"
     params={"folder":f"vida-practica/{folder}","public_id":f"{date}_{slot}_{index+1}","overwrite":"true","timestamp":str(int(time.time()))}
     base="&".join(f"{k}={params[k]}" for k in sorted(params))+secret
     signature=hashlib.sha1(base.encode()).hexdigest()
     endpoint=f"https://api.cloudinary.com/v1_1/{cloud}/{resource}/upload"
     with Path(path).open("rb") as f:
         response=requests.post(endpoint,data={**params,"api_key":key,"signature":signature},
-            files={"file":(Path(path).name,f,"video/mp4" if kind=="reel" else "image/jpeg")},timeout=(30,900))
+            files={"file":(Path(path).name,f,"video/mp4" if resource=="video" else "image/jpeg")},timeout=(30,900))
     data=api_check(response,"Carga a Cloudinary")
     url=data.get("secure_url","")
     if data.get("resource_type")!=resource or not url.startswith("https://"):
@@ -118,19 +164,27 @@ def wait_container(graph, token, container_id, label, max_attempts=24):
         time.sleep(10)
     raise RuntimeError(f"Instagram no termino de procesar {label}; no se envio a publicar.")
 
-def publish_to_instagram(kind, urls, date, slot):
+HOTMART_HASHTAG_GROUPS = [
+    ["#AlimentacionSaludable","#ComerMejor","#ComidaSaludable","#HabitosSaludables","#ComeMejorGastaMejor"],
+    ["#AhorroEnElSuper","#ComprasInteligentes","#AhorroEnCasa","#EconomiaFamiliar","#GastaMejor"],
+    ["#RecetasEconomicas","#ComidaEconomica","#CocinaEnCasa","#MenuSemanal","#ComerRicoYBarato"],
+    ["#OrganizacionDelHogar","#PresupuestoFamiliar","#PlanificacionDeComidas","#AhorroFamiliar","#VidaPractica"],
+]
+
+def publish_to_instagram(kind, urls, date, slot, asset_index=0):
     token=os.environ["INSTAGRAM_TOKEN"]
     graph=f"https://graph.facebook.com/{os.environ.get('META_GRAPH_VERSION','v27.0')}"
     headers={"Authorization":f"Bearer {token}"}
     account=api_check(requests.get(f"{graph}/{ACCOUNT_ID}",params={"fields":"id,username"},headers=headers,timeout=(20,90)),"Verificacion de cuenta")
     if str(account.get("id"))!=ACCOUNT_ID or account.get("username","").lstrip("@").lower()!=USERNAME:
         raise RuntimeError("El token no corresponde a @vidapractica_hoy.")
+    hashtags=" ".join(HOTMART_HASHTAG_GROUPS[asset_index % len(HOTMART_HASHTAG_GROUPS)])
     if kind=="story":
-        params={"media_type":"STORIES","image_url":urls[0]}
+        params={"media_type":"STORIES","video_url":urls[0]}
     elif kind=="reel":
         caption=("Ideas prácticas para organizar las comidas y aprovechar mejor cada ingrediente. "
                  f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\n\n"
-                 "#publicidad #afiliado #cocina #organizacion #ahorro")
+                 f"#publicidad #afiliado {hashtags}")
         params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     else:
         children=[]
@@ -142,7 +196,7 @@ def publish_to_instagram(kind, urls, date, slot):
             children.append(cid)
         caption=("¿Qué cocinamos hoy? Organizar el menú y la compra ayuda a aprovechar mejor cada ingrediente y cuidar el presupuesto. "
                  f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\n\n"
-                 "#publicidad #afiliado #cocina #organizacion #ahorro")
+                 f"#publicidad #afiliado {hashtags}")
         params={"media_type":"CAROUSEL","children":",".join(children),"caption":caption}
     created=api_check(requests.post(f"{graph}/{ACCOUNT_ID}/media",data=params,headers=headers,timeout=(20,120)),"Crear contenedor")
     container=created.get("id")
@@ -180,8 +234,12 @@ def main():
                 if im.format!="JPEG" or im.size!=expected:
                     raise RuntimeError(f"{file.name}: se esperaba JPEG {expected}; se obtuvo {im.format} {im.size}.")
         local_paths.append(file)
-    if kind=="story": add_story_cta(local_paths[0])
-    urls=[cloudinary_upload(path,kind,a.date,a.slot,i) for i,path in enumerate(local_paths)]
+    upload_kind=kind
+    if kind=="story":
+        add_story_cta(local_paths[0])
+        local_paths=[make_story_video(local_paths[0])]
+        upload_kind="story_video"
+    urls=[cloudinary_upload(path,upload_kind,a.date,a.slot,i) for i,path in enumerate(local_paths)]
     print(f"Cuenta: @{USERNAME} | Fecha: {a.date} | Slot: {a.slot} ({local} Argentina / {utc} UTC)")
     print(f"Material: {json.dumps(asset,ensure_ascii=False)}")
     if a.dry_run:
@@ -190,7 +248,7 @@ def main():
     reservation=reserve(state,date=a.date,slot=a.slot,kind=kind,asset_index=index,asset=asset)
     store.save(state,sha)
     print("RESERVA PERSISTENTE GUARDADA ANTES DE PUBLICAR: "+reservation["key"])
-    media_id=publish_to_instagram(kind,urls,a.date,a.slot)
+    media_id=publish_to_instagram(kind,urls,a.date,a.slot,index)
     fresh,fresh_sha=store.load()
     mark_published(fresh,reservation["key"],media_id)
     store.save(fresh,fresh_sha)
