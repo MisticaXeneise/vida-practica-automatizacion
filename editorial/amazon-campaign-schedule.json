@@ -12,7 +12,21 @@
       "frequency": "weekly",
       "slot": "reel_2030",
       "weekday": "saturday"
-    }
+    },
+    "additional_reels": [
+      {
+        "frequency": "weekly",
+        "slot": "reel_1900_tuesday",
+        "weekday": "tuesday"
+      }
+    ],
+    "stories": [
+      {
+        "frequency": "weekly",
+        "slot": "story_1900_thursday",
+        "weekday": "thursday"
+      }
+    ]
   },
   "books": [
     {
@@ -64,8 +78,8 @@
     "covers_present_in_repository": true,
     "publishing_automation_integrated": true,
     "live_publication_enabled": true,
-    "amazon_format": "reel_only",
+    "amazon_format": "reels_and_story",
     "carousel_disabled": true,
-    "stories_disabled": true
+    "stories_disabled": false
   }
 }
