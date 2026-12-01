@@ -26,9 +26,20 @@ def due(slot, day, cfg):
         return day.strftime("%A").lower()==c["reel"]["weekday"]
     if slot in [x["slot"] for x in c["stories"]]:
         return any(x["slot"]==slot and day.strftime("%A").lower()==x["weekday"] for x in c["stories"])
-    car=c["carousel"]
-    delta=(day-date.fromisoformat(car["anchor_date"])).days
-    return slot==car["slot"] and delta>=0 and delta%15==0
+    car=c.get("carousel")
+    if car:
+        delta=(day-date.fromisoformat(car["anchor_date"])).days
+        if slot==car["slot"] and delta>=0 and delta%15==0:
+            return True
+    return False
+
+def kind_for_slot(slot,cfg):
+    cadence=cfg["cadence"]
+    if slot==cadence["reel"]["slot"]: return "reel"
+    if any(x["slot"]==slot for x in cadence.get("stories",[])): return "story"
+    carousel=cadence.get("carousel")
+    if carousel and slot==carousel["slot"]: return "carousel"
+    return None
 
 def font(path,size): return ImageFont.truetype(path,size)
 
@@ -167,8 +178,11 @@ def main():
         print("AMAZON_NO_DUE: el slot queda para la línea habitual.")
         return
     if a.dry_run:
+        kind=kind_for_slot(a.slot,cfg)
+        if kind is None:
+            print(f"DRY_RUN_SKIPPED: {a.slot} no es un formato Amazon habilitado; no se genera contenido.")
+            return
         book=cfg["books"][0]
-        kind="reel" if a.slot==cfg["cadence"]["reel"]["slot"] else ("carousel" if a.slot==cfg["cadence"]["carousel"]["slot"] else "story")
         work=ROOT/"build"/"amazon-preview"; work.mkdir(parents=True,exist_ok=True)
         if kind=="reel": files=[make_reel(book,work/f"{a.date}-{a.slot}.mp4")]
         elif kind=="story": files=[make_graphic(book,"story",work/f"{a.date}-{a.slot}.jpg")]
@@ -186,7 +200,10 @@ def main():
     # Rota libros usando únicamente publicaciones de la línea Amazon.
     previous=[x for x in state.get("publications",[]) if str(x.get("asset","")).startswith("amazon:")]
     book=cfg["books"][len(previous)%len(cfg["books"])]
-    kind="reel" if a.slot==cfg["cadence"]["reel"]["slot"] else ("carousel" if a.slot==cfg["cadence"]["carousel"]["slot"] else "story")
+    kind=kind_for_slot(a.slot,cfg)
+    if kind is None:
+        print("AMAZON_NO_DUE: el slot no corresponde a un formato Amazon habilitado.")
+        return
     work=ROOT/"build"/"amazon"; work.mkdir(parents=True,exist_ok=True)
     if kind=="reel":
         files=[make_reel(book,work/f"{a.date}-{a.slot}.mp4")]
