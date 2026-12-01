@@ -107,13 +107,47 @@ def make_graphic(book, kind, out, sequence=0):
     out.parent.mkdir(parents=True,exist_ok=True); im.save(out,"JPEG",quality=94,optimize=True)
     return out
 
+def make_original_audio(out,duration=20):
+    # Cortina instrumental original, sintetizada localmente: sin voces ni música comercial.
+    import math, struct, wave
+    sr=22050; total=int(sr*duration); samples=[0.0]*total
+    progression=[(48,[60,64,67]),(43,[59,62,67]),(45,[57,60,64]),(41,[57,60,65])]
+    for step in range(int(duration/0.5)):
+        bar=(step//4)%len(progression); root,chord=progression[bar]
+        note=chord[step%3] + (12 if step%4==3 else 0)
+        freq=440.0*2**((note-69)/12)
+        start=int(step*0.5*sr); length=min(int(0.44*sr),total-start)
+        for j in range(length):
+            t=j/sr; env=math.exp(-7*t)*(1-math.exp(-90*t))
+            tone=math.sin(2*math.pi*freq*t)+0.28*math.sin(2*math.pi*freq*2*t)
+            samples[start+j]+=0.15*env*tone
+    for bar,(root,chord) in enumerate(progression*3):
+        start=int(bar*2*sr)
+        if start>=total: break
+        freq=440.0*2**((root-12-69)/12); length=min(2*sr,total-start)
+        for j in range(length):
+            t=j/sr; env=math.exp(-2.8*t)
+            samples[start+j]+=0.10*env*math.sin(2*math.pi*freq*t)
+    peak=max(max(samples),-min(samples),1e-9); gain=min(1.0,0.88/peak)
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with wave.open(str(out),"wb") as wav:
+        wav.setnchannels(1); wav.setsampwidth(2); wav.setframerate(sr)
+        frames=bytearray()
+        for i,x in enumerate(samples):
+            fade=min(1.0,i/(sr*0.5),(total-1-i)/(sr*1.0))
+            frames.extend(struct.pack("<h",int(max(-1,min(1,x*gain*max(0,fade)))*32767)))
+        wav.writeframes(frames)
+    return out
+
 def make_reel(book,out):
     still=out.with_suffix(".jpg")
+    audio=out.with_suffix(".wav")
     make_graphic(book,"story",still,0)
-    # Movimiento suave sobre la pieza editorial, sin voz ni música.
-    subprocess.run(["ffmpeg","-y","-loop","1","-i",str(still),"-t","20","-vf",
+    make_original_audio(audio,20)
+    # Zoom suave + cortina instrumental original; sin voces ni material comercial.
+    subprocess.run(["ffmpeg","-y","-loop","1","-i",str(still),"-i",str(audio),"-t","20","-vf",
       "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,zoompan=z='min(zoom+0.0005,1.08)':d=500:s=1080x1920:fps=25,format=yuv420p",
-      "-an","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",str(out)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+      "-map","0:v:0","-map","1:a:0","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-shortest","-movflags","+faststart",str(out)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     return out
 
 def upload(path,kind,slot,day):
@@ -146,7 +180,14 @@ def publish(kind,urls,book,cfg):
     if str(acc.get("id"))!=ACCOUNT_ID or acc.get("username","").lower()!=USERNAME:
         raise RuntimeError("El token no corresponde a @vidapractica_hoy.")
     cta=cfg["cta"]; disclosure=cfg["disclosure"]
-    caption=f"{book['title']}\n\n{book['content_angle']}\n\n{cta}\n{disclosure}\n\n#ElArteDeEmprender #VidaPractica #EmprenderDesdeCasa"
+    hashtag_sets={
+      "velas":["#VelasArtesanales","#CandleMaking","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"],
+      "jabones":["#JabonesArtesanales","#SoapMaking","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"],
+      "cosmetica-natural":["#CosmeticaNatural","#NaturalSkincare","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"],
+      "cosmetica-natural-ii":["#FormulacionCosmetica","#SkincareBusiness","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"]
+    }
+    tags=" ".join(hashtag_sets.get(book["id"],["#HechoAMano","#DIYBusiness","#EmprendedoresMexico","#LatinosEnUSA","#SmallBusinessUSA"]))
+    caption=f"{book['title']}\\n\\n{book['content_angle']}\\nIdeas y aprendizaje para emprender desde casa, en México y en la comunidad latina de Estados Unidos.\\n\\n{cta}\\n{disclosure}\\n\\n{tags}"
     if kind=="reel": params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     elif kind=="story": params={"media_type":"STORIES","image_url":urls[0]}
     else:
