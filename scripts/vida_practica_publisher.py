@@ -184,7 +184,7 @@ def publish_to_instagram(kind, urls, date, slot, asset_index=0):
     elif kind=="reel":
         caption=("Ideas prácticas para organizar las comidas y aprovechar mejor cada ingrediente. "
                  f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\n\n"
-                 f"#publicidad #afiliado {hashtags}")
+                 f"Publicidad / enlace de afiliado.\\n\\n{hashtags}")
         params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     else:
         children=[]
