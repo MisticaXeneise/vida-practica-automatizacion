@@ -169,6 +169,7 @@ def main():
     p.add_argument("--date",default=datetime.now(TZ).date().isoformat())
     p.add_argument("--dry-run",action="store_true")
     p.add_argument("--publish-now",action="store_true",help="Publica el Reel Amazon ahora, fuera del día habitual; solo para ejecución manual confirmada.")
+    p.add_argument("--state-slot",help="Clave exclusiva para el historial persistente; evita colisiones con slots de Hotmart.")
     a=p.parse_args()
     cfg=json.loads(CONFIG.read_text(encoding="utf-8"))
     day=date.fromisoformat(a.date)
@@ -199,7 +200,8 @@ def main():
     if missing: raise RuntimeError("Faltan secretos: "+", ".join(missing))
     store=GitHubState(os.environ["GITHUB_REPOSITORY"],os.environ["GITHUB_TOKEN"])
     state,sha=store.load()
-    key=f"{a.date}:{a.slot}"
+    state_slot=a.state_slot or a.slot
+    key=f"{a.date}:{state_slot}"
     if key in state.get("reservations",{}): raise RuntimeError(f"El slot ya tiene reserva; no se reintenta: {key}")
     # Rota libros usando únicamente publicaciones de la línea Amazon.
     previous=[x for x in state.get("publications",[]) if str(x.get("asset","")).startswith("amazon:")]
@@ -218,7 +220,7 @@ def main():
     else:
         files=[make_graphic(book,"carousel",work/f"{a.date}-{a.slot}-{i}.jpg",i) for i in range(5)]
     urls=[upload(f,kind,a.slot,a.date) for f in files]
-    reservation={"key":key,"date":a.date,"slot":a.slot,"kind":kind,"asset_index":len(previous),"asset":"amazon:"+book["id"],"status":"reserved","media_id":None}
+    reservation={"key":key,"date":a.date,"slot":state_slot,"kind":kind,"asset_index":len(previous),"asset":"amazon:"+book["id"],"status":"reserved","media_id":None}
     state.setdefault("reservations",{})[key]=reservation
     # No tocar last_index: pertenece a la rotación diaria de Hotmart.
     store.save(state,sha)
