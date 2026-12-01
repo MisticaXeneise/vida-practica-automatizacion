@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 0,
-    "story": 9,
+    "story": 0,
     "carousel": 0
   },
   "reservations": {
@@ -369,6 +369,16 @@
       "asset": "amazon:velas",
       "status": "published",
       "media_id": "18023225627956856"
+    },
+    "2026-12-01:story_2000": {
+      "key": "2026-12-01:story_2000",
+      "date": "2026-12-01",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 0,
+      "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
