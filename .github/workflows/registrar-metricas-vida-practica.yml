@@ -107,7 +107,7 @@ jobs:
             fi
           done
           if [ -n "$REVENUE_USD" ]; then args+=(--revenue-usd "$REVENUE_USD"); fi
-          python scripts/vida_practica_metrics.py "${args[@]}"
+          python scripts/vida_practica_metrics.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Resumen
         if: always()
         run: |
