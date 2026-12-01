@@ -8,12 +8,11 @@
   "disclosure": "Enlace de afiliado / publicidad cuando corresponda.",
   "cta": "Encontrá el libro en el enlace de la bio.",
   "cadence": {
-    "reel": { "frequency": "weekly", "slot": "reel_2030", "weekday": "saturday" },
-    "stories": [
-      { "frequency": "weekly", "slot": "story_0900", "weekday": "tuesday", "sequence": "question" },
-      { "frequency": "weekly", "slot": "story_1730", "weekday": "friday", "sequence": "recommendation" }
-    ],
-    "carousel": { "frequency": "every_15_days", "slot": "carousel_1900", "anchor_date": "2026-12-01" }
+    "reel": {
+      "frequency": "weekly",
+      "slot": "reel_2030",
+      "weekday": "saturday"
+    }
   },
   "books": [
     {
@@ -49,7 +48,12 @@
     "hotmart_remains_primary": true,
     "never_mix_hotmart_and_amazon_cta_in_same_post": true,
     "use_authentic_cover_assets_only": true,
-    "rotate_books_in_order": ["velas", "jabones", "cosmetica-natural", "cosmetica-natural-ii"],
+    "rotate_books_in_order": [
+      "velas",
+      "jabones",
+      "cosmetica-natural",
+      "cosmetica-natural-ii"
+    ],
     "value_first": true,
     "no_income_or_sales_guarantees": true,
     "do_not_add_or_modify_existing_posting_times": true,
@@ -59,6 +63,9 @@
     "covers_verified_by_user": true,
     "covers_present_in_repository": true,
     "publishing_automation_integrated": true,
-    "live_publication_enabled": true
+    "live_publication_enabled": true,
+    "amazon_format": "reel_only",
+    "carousel_disabled": true,
+    "stories_disabled": true
   }
 }
