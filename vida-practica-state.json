@@ -359,6 +359,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "status": "published",
       "media_id": "17993929578086451"
+    },
+    "2026-12-01:carousel_1900": {
+      "key": "2026-12-01:carousel_1900",
+      "date": "2026-12-01",
+      "slot": "carousel_1900",
+      "kind": "carousel",
+      "asset_index": 0,
+      "asset": "amazon:velas",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
