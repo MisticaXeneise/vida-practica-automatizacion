@@ -207,11 +207,11 @@ HOTMART_REEL_COPIES = [
 def hotmart_reel_caption(asset_index):
     hook, body, question = HOTMART_REEL_COPIES[asset_index % len(HOTMART_REEL_COPIES)]
     hashtags = " ".join(HOTMART_HASHTAG_GROUPS[asset_index % len(HOTMART_HASHTAG_GROUPS)])
-    return (f"{hook}\\n\\n{body}\\n\\n{question}\\n\\n"
-            "Guardá este Reel para cuando te falten ideas y compartilo con quien organiza las comidas en casa.\\n"
-            "Seguinos para más ideas prácticas de cocina, planificación y ahorro.\\n"
-            f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\\n\\n"
-            f"Publicidad / enlace de afiliado.\\n\\n{hashtags}")
+    return (f"{hook}\n\n{body}\n\n{question}\n\n"
+            "Guardá este Reel para cuando te falten ideas y compartilo con quien organiza las comidas en casa.\n"
+            "Seguinos para más ideas prácticas de cocina, planificación y ahorro.\n"
+            f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\n\n"
+            f"Publicidad / enlace de afiliado.\n\n{hashtags}")
 
 def publish_to_instagram(kind, urls, date, slot, asset_index=0):
     token=os.environ["INSTAGRAM_TOKEN"]
