@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 0,
+    "reel": 1,
     "story": 0,
     "carousel": 0
   },
@@ -379,6 +379,16 @@
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
       "status": "published",
       "media_id": "18088756817330070"
+    },
+    "2026-12-01:reel_2030": {
+      "key": "2026-12-01:reel_2030",
+      "date": "2026-12-01",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 1,
+      "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
