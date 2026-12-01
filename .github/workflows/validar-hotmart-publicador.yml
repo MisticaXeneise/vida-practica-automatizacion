@@ -41,6 +41,14 @@ jobs:
           assert len(publisher.HOTMART_HASHTAG_GROUPS) == 4
           assert all(len(group) == 5 for group in publisher.HOTMART_HASHTAG_GROUPS)
           assert len({tag for group in publisher.HOTMART_HASHTAG_GROUPS for tag in group}) == 20
+          assert len(publisher.HOTMART_REEL_COPIES) == 10
+          for index, (hook, _, _) in enumerate(publisher.HOTMART_REEL_COPIES):
+              caption = publisher.hotmart_reel_caption(index)
+              assert caption.startswith(hook + "\n\n")
+              assert "Guardá este Reel" in caption and "Seguinos" in caption
+              assert "Publicidad / enlace de afiliado." in caption
+              assert len([word for word in caption.split() if word.startswith("#")]) == 5
+              assert len(caption) <= 2200
 
           with tempfile.TemporaryDirectory() as tmp:
               source = Path(tmp) / "story.jpg"
@@ -54,5 +62,5 @@ jobs:
               streams = json.loads(probe.stdout)["streams"]
               assert any(x.get("codec_type") == "video" and x.get("width") == 1080 and x.get("height") == 1920 for x in streams)
               assert any(x.get("codec_type") == "audio" and x.get("codec_name") == "aac" for x in streams)
-          print("OK: 4 grupos de 5 hashtags y Story vertical con audio AAC original.")
+          print("OK: 10 captions optimizados, 4 grupos de hashtags y Story vertical con audio AAC original.")
           PY
