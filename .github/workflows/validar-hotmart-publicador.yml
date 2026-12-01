@@ -1,0 +1,58 @@
+name: Validar publicador Hotmart y música de historias
+
+on:
+  push:
+    paths:
+      - "scripts/vida_practica_publisher.py"
+      - ".github/workflows/validar-hotmart-publicador.yml"
+  pull_request:
+    paths:
+      - "scripts/vida_practica_publisher.py"
+      - ".github/workflows/validar-hotmart-publicador.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade "requests==2.32.5" "Pillow==11.3.0"
+      - name: Validar sintaxis, rotación de hashtags y video con audio
+        run: |
+          python -m py_compile scripts/vida_practica_publisher.py
+          python - <<'PY'
+          import json, subprocess, sys, tempfile
+          from pathlib import Path
+          from PIL import Image
+          sys.path.insert(0, "scripts")
+          import vida_practica_publisher as publisher
+
+          assert len(publisher.HOTMART_HASHTAG_GROUPS) == 4
+          assert all(len(group) == 5 for group in publisher.HOTMART_HASHTAG_GROUPS)
+          assert len({tag for group in publisher.HOTMART_HASHTAG_GROUPS for tag in group}) == 20
+
+          with tempfile.TemporaryDirectory() as tmp:
+              source = Path(tmp) / "story.jpg"
+              Image.new("RGB", (1080, 1920), (245, 240, 225)).save(source, "JPEG", quality=90)
+              video = publisher.make_story_video(source)
+              probe = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height",
+                   "-of", "json", str(video)],
+                  check=True, capture_output=True, text=True
+              )
+              streams = json.loads(probe.stdout)["streams"]
+              assert any(x.get("codec_type") == "video" and x.get("width") == 1080 and x.get("height") == 1920 for x in streams)
+              assert any(x.get("codec_type") == "audio" and x.get("codec_name") == "aac" for x in streams)
+          print("OK: 4 grupos de 5 hashtags y Story vertical con audio AAC original.")
+          PY
