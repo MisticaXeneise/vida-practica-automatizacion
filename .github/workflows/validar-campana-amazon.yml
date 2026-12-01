@@ -28,6 +28,8 @@ jobs:
       - name: Generar previsualización sin publicar
         run: |
           python scripts/amazon_campaign_publisher.py --slot reel_2030 --date 2026-12-05 --dry-run
+          python scripts/amazon_campaign_publisher.py --slot reel_1900_tuesday --date 2026-12-08 --dry-run
+          python scripts/amazon_campaign_publisher.py --slot story_1900_thursday --date 2026-12-10 --dry-run
           python scripts/amazon_campaign_publisher.py --slot story_0900 --date 2026-12-01 --dry-run
           python scripts/amazon_campaign_publisher.py --slot carousel_1900 --date 2026-12-01 --dry-run
       - name: Guardar previsualizaciones
