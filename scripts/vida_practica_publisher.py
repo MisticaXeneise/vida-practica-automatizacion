@@ -171,6 +171,48 @@ HOTMART_HASHTAG_GROUPS = [
     ["#OrganizacionDelHogar","#PresupuestoFamiliar","#PlanificacionDeComidas","#AhorroFamiliar","#VidaPractica"],
 ]
 
+HOTMART_REEL_COPIES = [
+    ("¿Otra vez sin ideas para cocinar?",
+     "Tener recetas variadas a mano ayuda a resolver las comidas sin improvisar todos los días.",
+     "¿Qué comida te cuesta más decidir durante la semana?"),
+    ("Un almuerzo completo no tiene que llevarte toda la tarde.",
+     "Organizar ingredientes y tiempos puede hacer más simple la cocina de todos los días.",
+     "¿Cuánto tiempo tenés normalmente para preparar el almuerzo?"),
+    ("Con pocos ingredientes también podés resolver una comida.",
+     "Ideas simples y una buena planificación ayudan a aprovechar lo que ya tenés en casa.",
+     "¿Qué receta preparás cuando tenés poco en la heladera?"),
+    ("¿Pizza y querés probar una alternativa sin masa tradicional?",
+     "Una idea distinta para variar el menú y aprovechar ingredientes cotidianos.",
+     "¿La probarías? Contame qué ingrediente le agregarías."),
+    ("Hacé rendir más los ingredientes que ya compraste.",
+     "Una tortilla bien pensada puede convertirse en una comida práctica para compartir.",
+     "¿Qué le ponés a tu tortilla para hacerla más completa?"),
+    ("Antes de tirar ese tomate, revisá si todavía podés aprovecharlo.",
+     "Planificar y conservar bien los alimentos ayuda a reducir desperdicios en casa.",
+     "¿Qué alimento lográs aprovechar hasta el último momento?"),
+    ("Tres hábitos simples pueden ayudarte a cuidar mejor tus alimentos.",
+     "Ordenar, revisar y conservar correctamente evita olvidos y compras innecesarias.",
+     "¿Cuál de estos hábitos ya hacés en tu cocina?"),
+    ("Un rato de organización puede simplificar toda tu semana.",
+     "Pensar el menú con anticipación ayuda a ordenar las compras y evitar decisiones de último momento.",
+     "¿Sos de planificar las comidas o decidís cada día?"),
+    ("Del menú al carrito: comprá con una idea clara.",
+     "Armar una lista según las comidas de la semana ayuda a priorizar lo necesario.",
+     "¿Hacés lista antes de ir al supermercado?"),
+    ("¿Querés más ideas para resolver las comidas de cada día?",
+     "Una colección de 127 recetas puede darte inspiración para organizar un menú variado.",
+     "¿Qué tipo de recetas te gustaría ver en próximos videos?")
+]
+
+def hotmart_reel_caption(asset_index):
+    hook, body, question = HOTMART_REEL_COPIES[asset_index % len(HOTMART_REEL_COPIES)]
+    hashtags = " ".join(HOTMART_HASHTAG_GROUPS[asset_index % len(HOTMART_HASHTAG_GROUPS)])
+    return (f"{hook}\\n\\n{body}\\n\\n{question}\\n\\n"
+            "Guardá este Reel para cuando te falten ideas y compartilo con quien organiza las comidas en casa.\\n"
+            "Seguinos para más ideas prácticas de cocina, planificación y ahorro.\\n"
+            f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\\n\\n"
+            f"Publicidad / enlace de afiliado.\\n\\n{hashtags}")
+
 def publish_to_instagram(kind, urls, date, slot, asset_index=0):
     token=os.environ["INSTAGRAM_TOKEN"]
     graph=f"https://graph.facebook.com/{os.environ.get('META_GRAPH_VERSION','v27.0')}"
@@ -182,9 +224,7 @@ def publish_to_instagram(kind, urls, date, slot, asset_index=0):
     if kind=="story":
         params={"media_type":"STORIES","video_url":urls[0]}
     elif kind=="reel":
-        caption=("Ideas prácticas para organizar las comidas y aprovechar mejor cada ingrediente. "
-                 f"Conocé la herramienta desde el enlace de la bio: {HOTLINK}\n\n"
-                 f"Publicidad / enlace de afiliado.\n\n{hashtags}")
+        caption=hotmart_reel_caption(asset_index)
         params={"media_type":"REELS","video_url":urls[0],"caption":caption,"share_to_feed":"true"}
     else:
         children=[]
