@@ -24,8 +24,9 @@ def due(slot, day, cfg):
     c=cfg["cadence"]
     if slot==c["reel"]["slot"]:
         return day.strftime("%A").lower()==c["reel"]["weekday"]
-    if slot in [x["slot"] for x in c["stories"]]:
-        return any(x["slot"]==slot and day.strftime("%A").lower()==x["weekday"] for x in c["stories"])
+    stories=c.get("stories",[])
+    if slot in [x["slot"] for x in stories]:
+        return any(x["slot"]==slot and day.strftime("%A").lower()==x["weekday"] for x in stories)
     car=c.get("carousel")
     if car:
         delta=(day-date.fromisoformat(car["anchor_date"])).days
