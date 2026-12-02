@@ -3,7 +3,7 @@
   "last_index": {
     "reel": 2,
     "story": 4,
-    "carousel": 0
+    "carousel": 1
   },
   "reservations": {
     "2026-11-19:reel_1230": {
@@ -449,6 +449,22 @@
       "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
       "status": "published",
       "media_id": "18004306782053076"
+    },
+    "2026-12-02:carousel_1900": {
+      "key": "2026-12-02:carousel_1900",
+      "date": "2026-12-02",
+      "slot": "carousel_1900",
+      "kind": "carousel",
+      "asset_index": 1,
+      "asset": [
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_01.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_02.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_03.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
+      ],
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
