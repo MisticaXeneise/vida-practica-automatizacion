@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 1,
-    "story": 0,
+    "story": 1,
     "carousel": 0
   },
   "reservations": {
@@ -399,6 +399,16 @@
       "asset": "amazon:jabones",
       "status": "published",
       "media_id": "17884153464549203"
+    },
+    "2026-12-02:story_0900": {
+      "key": "2026-12-02:story_0900",
+      "date": "2026-12-02",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 1,
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
