@@ -417,8 +417,8 @@
       "kind": "story",
       "asset_index": 2,
       "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18257931238309170"
     }
   },
   "publications": [
@@ -673,6 +673,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "media_id": "17955271605053514"
+    },
+    {
+      "key": "2026-12-02:story_1130",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
+      "media_id": "18257931238309170"
     }
   ]
 }
