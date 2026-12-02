@@ -473,8 +473,8 @@
       "kind": "story",
       "asset_index": 5,
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17915216319580461"
     }
   },
   "publications": [
@@ -765,6 +765,12 @@
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
       ],
       "media_id": "17971121991208766"
+    },
+    {
+      "key": "2026-12-02:story_2000",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
+      "media_id": "17915216319580461"
     }
   ]
 }
