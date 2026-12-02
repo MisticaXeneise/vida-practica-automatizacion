@@ -483,8 +483,8 @@
       "kind": "reel",
       "asset_index": 3,
       "asset": "01_Videos_profesionales/V04_pizza_sin_masa_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17983611771137959"
     }
   },
   "publications": [
@@ -781,6 +781,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "17915216319580461"
+    },
+    {
+      "key": "2026-12-02:reel_2030",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V04_pizza_sin_masa_v4_1080x1920.mp4",
+      "media_id": "17983611771137959"
     }
   ]
 }
