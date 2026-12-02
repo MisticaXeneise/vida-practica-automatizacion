@@ -407,8 +407,8 @@
       "kind": "story",
       "asset_index": 1,
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17955271605053514"
     }
   },
   "publications": [
@@ -657,6 +657,12 @@
       "kind": "reel",
       "asset": "amazon:jabones",
       "media_id": "17884153464549203"
+    },
+    {
+      "key": "2026-12-02:story_0900",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
+      "media_id": "17955271605053514"
     }
   ]
 }
