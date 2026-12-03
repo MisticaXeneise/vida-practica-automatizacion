@@ -549,8 +549,8 @@
         "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_04.jpg",
         "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_05.jpg"
       ],
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18107261264553255"
     }
   },
   "publications": [
@@ -883,6 +883,18 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "media_id": "18119076473030048"
+    },
+    {
+      "key": "2026-12-03:carousel_1900",
+      "kind": "carousel",
+      "asset": [
+        "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_01.jpg",
+        "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_02.jpg",
+        "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_03.jpg",
+        "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_04.jpg",
+        "04_Carruseles_e_historias/C4_compra_solo_lo_que_falta_05.jpg"
+      ],
+      "media_id": "18107261264553255"
     }
   ]
 }
