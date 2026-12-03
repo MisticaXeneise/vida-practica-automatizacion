@@ -513,8 +513,8 @@
       "kind": "reel",
       "asset_index": 4,
       "asset": "01_Videos_profesionales/V05_la_tortilla_que_rinde_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17969809001980956"
     }
   },
   "publications": [
@@ -829,6 +829,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
       "media_id": "18121719937810857"
+    },
+    {
+      "key": "2026-12-03:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V05_la_tortilla_que_rinde_v4_1080x1920.mp4",
+      "media_id": "17969809001980956"
     }
   ]
 }
