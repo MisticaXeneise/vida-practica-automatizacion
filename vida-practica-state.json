@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 3,
-    "story": 5,
+    "story": 6,
     "carousel": 1
   },
   "reservations": {
@@ -485,6 +485,16 @@
       "asset": "01_Videos_profesionales/V04_pizza_sin_masa_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "17983611771137959"
+    },
+    "2026-12-03:story_0900": {
+      "key": "2026-12-03:story_0900",
+      "date": "2026-12-03",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 6,
+      "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
