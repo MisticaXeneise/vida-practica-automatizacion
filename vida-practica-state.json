@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 6,
+    "reel": 7,
     "story": 3,
     "carousel": 0
   },
@@ -625,6 +625,16 @@
       "kind": "story",
       "asset_index": 3,
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
+    },
+    "2026-12-04:reel_1230": {
+      "key": "2026-12-04:reel_1230",
+      "date": "2026-12-04",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 7,
+      "asset": "01_Videos_profesionales/V08_el_domingo_que_ordena_tu_semana_v4_1080x1920.mp4",
       "status": "reserved",
       "media_id": null
     }
