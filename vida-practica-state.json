@@ -3,7 +3,7 @@
   "last_index": {
     "reel": 5,
     "story": 0,
-    "carousel": 2
+    "carousel": 0
   },
   "reservations": {
     "2026-11-19:reel_1230": {
@@ -571,6 +571,22 @@
       "asset": "01_Videos_profesionales/V06_el_tomate_que_ibas_a_botar_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18140338153717065"
+    },
+    "2026-12-04:carousel_1900": {
+      "key": "2026-12-04:carousel_1900",
+      "date": "2026-12-04",
+      "slot": "carousel_1900",
+      "kind": "carousel",
+      "asset_index": 0,
+      "asset": [
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_01.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_02.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_03.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
+      ],
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
