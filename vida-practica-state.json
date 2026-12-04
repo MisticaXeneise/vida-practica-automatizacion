@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 5,
-    "story": 0,
+    "story": 1,
     "carousel": 0
   },
   "reservations": {
@@ -585,6 +585,16 @@
         "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
         "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
       ],
+      "status": "reserved",
+      "media_id": null
+    },
+    "2026-12-04:story_2000": {
+      "key": "2026-12-04:story_2000",
+      "date": "2026-12-04",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 1,
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "status": "reserved",
       "media_id": null
     }
