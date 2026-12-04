@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 5,
+    "reel": 6,
     "story": 1,
     "carousel": 0
   },
@@ -597,6 +597,16 @@
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "18136276606783436"
+    },
+    "2026-12-04:reel_2030": {
+      "key": "2026-12-04:reel_2030",
+      "date": "2026-12-04",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 6,
+      "asset": "01_Videos_profesionales/V07_tres_reglas_que_alargan_tu_comida_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
