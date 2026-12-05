@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 7,
-    "story": 4,
+    "story": 5,
     "carousel": 0
   },
   "reservations": {
@@ -647,6 +647,16 @@
       "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
       "status": "published",
       "media_id": "18030510527874085"
+    },
+    "2026-12-04:story_1730": {
+      "key": "2026-12-04:story_1730",
+      "date": "2026-12-04",
+      "slot": "story_1730",
+      "kind": "story",
+      "asset_index": 5,
+      "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
