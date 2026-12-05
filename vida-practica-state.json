@@ -721,8 +721,8 @@
       "kind": "reel",
       "asset_index": 8,
       "asset": "01_Videos_profesionales/V09_del_menu_al_carrito_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18183629923445198"
     }
   },
   "publications": [
@@ -1151,6 +1151,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "media_id": "17970337806214402"
+    },
+    {
+      "key": "2026-12-05:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V09_del_menu_al_carrito_v4_1080x1920.mp4",
+      "media_id": "18183629923445198"
     }
   ]
 }
