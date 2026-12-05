@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 7,
-    "story": 5,
+    "story": 6,
     "carousel": 1
   },
   "reservations": {
@@ -673,6 +673,16 @@
       ],
       "status": "published",
       "media_id": "18082700555558456"
+    },
+    "2026-12-05:story_2000": {
+      "key": "2026-12-05:story_2000",
+      "date": "2026-12-05",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 6,
+      "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
