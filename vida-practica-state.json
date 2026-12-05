@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 7,
-    "story": 6,
+    "story": 7,
     "carousel": 1
   },
   "reservations": {
@@ -693,6 +693,16 @@
       "asset": "amazon:cosmetica-natural",
       "status": "published",
       "media_id": "18104480210554563"
+    },
+    "2026-12-05:story_0900": {
+      "key": "2026-12-05:story_0900",
+      "date": "2026-12-05",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 7,
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
