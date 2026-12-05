@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 7,
+    "reel": 8,
     "story": 8,
     "carousel": 1
   },
@@ -713,6 +713,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "status": "published",
       "media_id": "17970337806214402"
+    },
+    "2026-12-05:reel_1230": {
+      "key": "2026-12-05:reel_1230",
+      "date": "2026-12-05",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 8,
+      "asset": "01_Videos_profesionales/V09_del_menu_al_carrito_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
