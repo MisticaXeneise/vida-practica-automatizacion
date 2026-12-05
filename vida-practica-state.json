@@ -683,6 +683,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "18020958125971469"
+    },
+    "2026-12-05:reel_2030": {
+      "key": "2026-12-05:reel_2030",
+      "date": "2026-12-05",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 2,
+      "asset": "amazon:cosmetica-natural",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
