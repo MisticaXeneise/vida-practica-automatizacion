@@ -777,8 +777,8 @@
       "kind": "reel",
       "asset_index": 9,
       "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18138125278747533"
     }
   },
   "publications": [
@@ -1231,6 +1231,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "media_id": "17915260905603387"
+    },
+    {
+      "key": "2026-12-06:reel_2030",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
+      "media_id": "18138125278747533"
     }
   ]
 }
