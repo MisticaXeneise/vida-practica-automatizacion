@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 1,
-    "story": 6,
+    "story": 7,
     "carousel": 0
   },
   "reservations": {
@@ -865,6 +865,16 @@
       "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18256361857310437"
+    },
+    "2026-12-07:story_0900": {
+      "key": "2026-12-07:story_0900",
+      "date": "2026-12-07",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 7,
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
