@@ -873,8 +873,8 @@
       "kind": "story",
       "asset_index": 7,
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18102627674240592"
     }
   },
   "publications": [
@@ -1375,6 +1375,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
       "media_id": "18256361857310437"
+    },
+    {
+      "key": "2026-12-07:story_0900",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "media_id": "18102627674240592"
     }
   ]
 }
