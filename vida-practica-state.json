@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 2,
-    "story": 8,
+    "story": 9,
     "carousel": 0
   },
   "reservations": {
@@ -895,6 +895,16 @@
       "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18426490426154932"
+    },
+    "2026-12-08:story_1430": {
+      "key": "2026-12-08:story_1430",
+      "date": "2026-12-08",
+      "slot": "story_1430",
+      "kind": "story",
+      "asset_index": 9,
+      "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
