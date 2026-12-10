@@ -1081,8 +1081,8 @@
       "kind": "story",
       "asset_index": 9,
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18144609949548132"
     }
   },
   "publications": [
@@ -1679,6 +1679,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "media_id": "18112725788363350"
+    },
+    {
+      "key": "2026-12-10:story_2000",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
+      "media_id": "18144609949548132"
     }
   ]
 }
