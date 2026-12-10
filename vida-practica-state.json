@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 5,
-    "story": 8,
+    "story": 9,
     "carousel": 0
   },
   "reservations": {
@@ -1071,6 +1071,16 @@
         "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
         "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
       ],
+      "status": "reserved",
+      "media_id": null
+    },
+    "2026-12-10:story_2000": {
+      "key": "2026-12-10:story_2000",
+      "date": "2026-12-10",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 9,
+      "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "status": "reserved",
       "media_id": null
     }
