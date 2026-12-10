@@ -1055,8 +1055,8 @@
       "kind": "story",
       "asset_index": 8,
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18112725788363350"
     }
   },
   "publications": [
@@ -1647,6 +1647,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
       "media_id": "17896890171619255"
+    },
+    {
+      "key": "2026-12-10:story_1730",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "media_id": "18112725788363350"
     }
   ]
 }
