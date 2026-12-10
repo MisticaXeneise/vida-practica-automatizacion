@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 4,
-    "story": 5,
+    "story": 6,
     "carousel": 2
   },
   "reservations": {
@@ -1017,6 +1017,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "status": "published",
       "media_id": "18112069160366703"
+    },
+    "2026-12-10:story_1130": {
+      "key": "2026-12-10:story_1130",
+      "date": "2026-12-10",
+      "slot": "story_1130",
+      "kind": "story",
+      "asset_index": 6,
+      "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
