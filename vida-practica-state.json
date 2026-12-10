@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 5,
+    "reel": 6,
     "story": 9,
     "carousel": 0
   },
@@ -1083,6 +1083,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "status": "published",
       "media_id": "18144609949548132"
+    },
+    "2026-12-10:reel_2030": {
+      "key": "2026-12-10:reel_2030",
+      "date": "2026-12-10",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 6,
+      "asset": "01_Videos_profesionales/V07_tres_reglas_que_alargan_tu_comida_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
