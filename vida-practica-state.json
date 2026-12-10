@@ -3,7 +3,7 @@
   "last_index": {
     "reel": 5,
     "story": 8,
-    "carousel": 2
+    "carousel": 0
   },
   "reservations": {
     "2026-11-19:reel_1230": {
@@ -1057,6 +1057,22 @@
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "status": "published",
       "media_id": "18112725788363350"
+    },
+    "2026-12-10:carousel_1900": {
+      "key": "2026-12-10:carousel_1900",
+      "date": "2026-12-10",
+      "slot": "carousel_1900",
+      "kind": "carousel",
+      "asset_index": 0,
+      "asset": [
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_01.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_02.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_03.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
+      ],
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
