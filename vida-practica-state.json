@@ -1131,8 +1131,8 @@
       "kind": "story",
       "asset_index": 2,
       "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17959605477315720"
     }
   },
   "publications": [
@@ -1759,6 +1759,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/V08_el_domingo_que_ordena_tu_semana_v4_1080x1920.mp4",
       "media_id": "18163759213504677"
+    },
+    {
+      "key": "2026-12-11:story_1430",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
+      "media_id": "17959605477315720"
     }
   ]
 }
