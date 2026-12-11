@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 7,
-    "story": 3,
+    "story": 4,
     "carousel": 1
   },
   "reservations": {
@@ -1157,6 +1157,16 @@
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
       ],
+      "status": "reserved",
+      "media_id": null
+    },
+    "2026-12-11:story_2000": {
+      "key": "2026-12-11:story_2000",
+      "date": "2026-12-11",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 4,
+      "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
       "status": "reserved",
       "media_id": null
     }
