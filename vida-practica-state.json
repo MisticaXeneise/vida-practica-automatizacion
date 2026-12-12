@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 8,
-    "story": 4,
+    "story": 5,
     "carousel": 1
   },
   "reservations": {
@@ -1179,6 +1179,16 @@
       "asset": "01_Videos_profesionales/V09_del_menu_al_carrito_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18112420625330134"
+    },
+    "2026-12-12:story_0900": {
+      "key": "2026-12-12:story_0900",
+      "date": "2026-12-12",
+      "slot": "story_0900",
+      "kind": "story",
+      "asset_index": 5,
+      "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
