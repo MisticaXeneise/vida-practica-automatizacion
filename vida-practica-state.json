@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 8,
+    "reel": 9,
     "story": 6,
     "carousel": 1
   },
@@ -1199,6 +1199,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "18446350570177676"
+    },
+    "2026-12-12:reel_1230": {
+      "key": "2026-12-12:reel_1230",
+      "date": "2026-12-12",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 9,
+      "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
