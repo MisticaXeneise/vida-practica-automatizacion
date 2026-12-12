@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 9,
-    "story": 7,
+    "story": 8,
     "carousel": 1
   },
   "reservations": {
@@ -1219,6 +1219,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
       "status": "published",
       "media_id": "17933503689183187"
+    },
+    "2026-12-12:story_1730": {
+      "key": "2026-12-12:story_1730",
+      "date": "2026-12-12",
+      "slot": "story_1730",
+      "kind": "story",
+      "asset_index": 8,
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
