@@ -1197,8 +1197,8 @@
       "kind": "story",
       "asset_index": 6,
       "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18446350570177676"
     }
   },
   "publications": [
@@ -1855,6 +1855,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "17979671250070586"
+    },
+    {
+      "key": "2026-12-12:story_1130",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
+      "media_id": "18446350570177676"
     }
   ]
 }
