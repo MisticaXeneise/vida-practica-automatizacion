@@ -1293,8 +1293,8 @@
       "kind": "reel",
       "asset_index": 0,
       "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18133767454858222"
     }
   },
   "publications": [
@@ -1999,6 +1999,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "media_id": "18072121085792750"
+    },
+    {
+      "key": "2026-12-13:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
+      "media_id": "18133767454858222"
     }
   ]
 }
