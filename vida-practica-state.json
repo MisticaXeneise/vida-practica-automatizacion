@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 4,
-    "story": 0,
+    "story": 1,
     "carousel": 1
   },
   "reservations": {
@@ -1457,6 +1457,16 @@
       "asset": "01_Videos_profesionales/V05_la_tortilla_que_rinde_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18184761277428950"
+    },
+    "2026-12-15:story_1430": {
+      "key": "2026-12-15:story_1430",
+      "date": "2026-12-15",
+      "slot": "story_1430",
+      "kind": "story",
+      "asset_index": 1,
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
