@@ -1561,8 +1561,8 @@
       "kind": "story",
       "asset_index": 7,
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18030070298922243"
     }
   },
   "publications": [
@@ -2387,6 +2387,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
       "media_id": "18092346695306776"
+    },
+    {
+      "key": "2026-12-16:story_1730",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "media_id": "18030070298922243"
     }
   ]
 }
