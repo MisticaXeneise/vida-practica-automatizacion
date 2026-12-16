@@ -1541,8 +1541,8 @@
       "kind": "reel",
       "asset_index": 6,
       "asset": "01_Videos_profesionales/V07_tres_reglas_que_alargan_tu_comida_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18132508288637509"
     }
   },
   "publications": [
@@ -2355,6 +2355,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "18109688375347286"
+    },
+    {
+      "key": "2026-12-16:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V07_tres_reglas_que_alargan_tu_comida_v4_1080x1920.mp4",
+      "media_id": "18132508288637509"
     }
   ]
 }
