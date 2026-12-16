@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 6,
-    "story": 6,
+    "story": 7,
     "carousel": 2
   },
   "reservations": {
@@ -1553,6 +1553,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_2_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "18092346695306776"
+    },
+    "2026-12-16:story_1730": {
+      "key": "2026-12-16:story_1730",
+      "date": "2026-12-16",
+      "slot": "story_1730",
+      "kind": "story",
+      "asset_index": 7,
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
