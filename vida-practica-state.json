@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 8,
+    "reel": 9,
     "story": 1,
     "carousel": 0
   },
@@ -1639,6 +1639,16 @@
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "17948155833091130"
+    },
+    "2026-12-17:reel_1230": {
+      "key": "2026-12-17:reel_1230",
+      "date": "2026-12-17",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 9,
+      "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
