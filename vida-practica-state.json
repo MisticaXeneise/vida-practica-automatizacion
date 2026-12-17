@@ -1657,8 +1657,8 @@
       "kind": "story",
       "asset_index": 2,
       "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17936050359164851"
     }
   },
   "publications": [
@@ -2531,6 +2531,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
       "media_id": "18120316388042856"
+    },
+    {
+      "key": "2026-12-17:story_1430",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
+      "media_id": "17936050359164851"
     }
   ]
 }
