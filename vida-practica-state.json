@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 9,
-    "story": 1,
+    "story": 2,
     "carousel": 0
   },
   "reservations": {
@@ -1649,6 +1649,16 @@
       "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18120316388042856"
+    },
+    "2026-12-17:story_1430": {
+      "key": "2026-12-17:story_1430",
+      "date": "2026-12-17",
+      "slot": "story_1430",
+      "kind": "story",
+      "asset_index": 2,
+      "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
