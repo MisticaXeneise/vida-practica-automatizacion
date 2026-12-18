@@ -1677,8 +1677,8 @@
       "kind": "story",
       "asset_index": 4,
       "asset": "amazon:velas",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18117098320885926"
     }
   },
   "publications": [
@@ -2563,6 +2563,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "media_id": "18065725712801836"
+    },
+    {
+      "key": "2026-12-17:story_1900_thursday",
+      "kind": "story",
+      "asset": "amazon:velas",
+      "media_id": "18117098320885926"
     }
   ]
 }
