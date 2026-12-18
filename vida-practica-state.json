@@ -1723,8 +1723,8 @@
       "kind": "reel",
       "asset_index": 0,
       "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18026096915951338"
     }
   },
   "publications": [
@@ -2627,6 +2627,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "18222485257357467"
+    },
+    {
+      "key": "2026-12-18:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
+      "media_id": "18026096915951338"
     }
   ]
 }
