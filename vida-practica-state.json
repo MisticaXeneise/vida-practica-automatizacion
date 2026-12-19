@@ -1809,8 +1809,8 @@
       "kind": "reel",
       "asset_index": 2,
       "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18004091760112339"
     }
   },
   "publications": [
@@ -2755,6 +2755,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
       "media_id": "18141308110755335"
+    },
+    {
+      "key": "2026-12-19:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
+      "media_id": "18004091760112339"
     }
   ]
 }
