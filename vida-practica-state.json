@@ -1857,6 +1857,16 @@
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "status": "published",
       "media_id": "18125069600061706"
+    },
+    "2026-12-19:reel_2030": {
+      "key": "2026-12-19:reel_2030",
+      "date": "2026-12-19",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 5,
+      "asset": "amazon:jabones",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
