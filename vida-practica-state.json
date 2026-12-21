@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 3,
-    "story": 7,
+    "story": 8,
     "carousel": 1
   },
   "reservations": {
@@ -1933,6 +1933,16 @@
       ],
       "status": "published",
       "media_id": "18125752610051154"
+    },
+    "2026-12-20:story_2000": {
+      "key": "2026-12-20:story_2000",
+      "date": "2026-12-20",
+      "slot": "story_2000",
+      "kind": "story",
+      "asset_index": 8,
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
