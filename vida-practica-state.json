@@ -1981,8 +1981,8 @@
       "kind": "reel",
       "asset_index": 5,
       "asset": "01_Videos_profesionales/V06_el_tomate_que_ibas_a_botar_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17919120510475740"
     }
   },
   "publications": [
@@ -3023,6 +3023,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
       "media_id": "18052440539635657"
+    },
+    {
+      "key": "2026-12-21:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V06_el_tomate_que_ibas_a_botar_v4_1080x1920.mp4",
+      "media_id": "17919120510475740"
     }
   ]
 }
