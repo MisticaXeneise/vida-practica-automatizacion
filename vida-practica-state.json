@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 0,
+    "reel": 1,
     "story": 5,
     "carousel": 0
   },
@@ -2225,6 +2225,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "status": "published",
       "media_id": "18104708702393910"
+    },
+    "2026-12-24:reel_1230": {
+      "key": "2026-12-24:reel_1230",
+      "date": "2026-12-24",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 1,
+      "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
