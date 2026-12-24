@@ -2233,8 +2233,8 @@
       "kind": "reel",
       "asset_index": 1,
       "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17871282177678158"
     }
   },
   "publications": [
@@ -3431,6 +3431,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "18104708702393910"
+    },
+    {
+      "key": "2026-12-24:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
+      "media_id": "17871282177678158"
     }
   ]
 }
