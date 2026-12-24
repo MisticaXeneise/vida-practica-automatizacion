@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 9,
-    "story": 1,
+    "story": 2,
     "carousel": 2
   },
   "reservations": {
@@ -2159,6 +2159,16 @@
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "17915954049305067"
+    },
+    "2026-12-23:story_1730": {
+      "key": "2026-12-23:story_1730",
+      "date": "2026-12-23",
+      "slot": "story_1730",
+      "kind": "story",
+      "asset_index": 2,
+      "asset": "04_Carruseles_e_historias/H03_encuesta_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
