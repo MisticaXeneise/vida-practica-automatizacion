@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 9,
+    "reel": 0,
     "story": 3,
     "carousel": 0
   },
@@ -2195,6 +2195,16 @@
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "status": "published",
       "media_id": "18124384283046870"
+    },
+    "2026-12-24:reel_2030": {
+      "key": "2026-12-24:reel_2030",
+      "date": "2026-12-24",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 0,
+      "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
