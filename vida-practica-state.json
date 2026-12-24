@@ -2213,8 +2213,8 @@
       "kind": "story",
       "asset_index": 4,
       "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18002225201833827"
     }
   },
   "publications": [
@@ -3399,6 +3399,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
       "media_id": "18122939504325722"
+    },
+    {
+      "key": "2026-12-24:story_0900",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
+      "media_id": "18002225201833827"
     }
   ]
 }
