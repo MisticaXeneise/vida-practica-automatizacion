@@ -2299,8 +2299,8 @@
       "kind": "reel",
       "asset_index": 2,
       "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17924224131469726"
     }
   },
   "publications": [
@@ -3533,6 +3533,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "media_id": "18183863533444859"
+    },
+    {
+      "key": "2026-12-25:reel_2030",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
+      "media_id": "17924224131469726"
     }
   ]
 }
