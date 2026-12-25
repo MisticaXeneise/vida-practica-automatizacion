@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 1,
+    "reel": 2,
     "story": 8,
     "carousel": 1
   },
@@ -2291,6 +2291,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
       "status": "published",
       "media_id": "18183863533444859"
+    },
+    "2026-12-25:reel_2030": {
+      "key": "2026-12-25:reel_2030",
+      "date": "2026-12-25",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 2,
+      "asset": "01_Videos_profesionales/V03_cinco_ingredientes_cero_excusas_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
