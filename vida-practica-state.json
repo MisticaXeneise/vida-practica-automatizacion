@@ -2385,8 +2385,8 @@
       "kind": "reel",
       "asset_index": 7,
       "asset": "amazon:cosmetica-natural-ii",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18140595319677866"
     }
   },
   "publications": [
@@ -3667,6 +3667,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "media_id": "18123092273030346"
+    },
+    {
+      "key": "2026-12-26:reel_2030",
+      "kind": "reel",
+      "asset": "amazon:cosmetica-natural-ii",
+      "media_id": "18140595319677866"
     }
   ]
 }
