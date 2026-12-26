@@ -2377,6 +2377,16 @@
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "status": "published",
       "media_id": "18123092273030346"
+    },
+    "2026-12-26:reel_2030": {
+      "key": "2026-12-26:reel_2030",
+      "date": "2026-12-26",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 7,
+      "asset": "amazon:cosmetica-natural-ii",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
