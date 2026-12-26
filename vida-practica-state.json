@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 3,
+    "reel": 4,
     "story": 5,
     "carousel": 2
   },
@@ -2407,6 +2407,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "status": "published",
       "media_id": "17972976156231344"
+    },
+    "2026-12-26:reel_1230": {
+      "key": "2026-12-26:reel_1230",
+      "date": "2026-12-26",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 4,
+      "asset": "01_Videos_profesionales/V05_la_tortilla_que_rinde_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
