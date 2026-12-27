@@ -2461,8 +2461,8 @@
       "kind": "story",
       "asset_index": 8,
       "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17936766885167469"
     }
   },
   "publications": [
@@ -3791,6 +3791,12 @@
         "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
       ],
       "media_id": "17921117241559183"
+    },
+    {
+      "key": "2026-12-27:story_0900",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_5_despensa_1080x1920.jpg",
+      "media_id": "17936766885167469"
     }
   ]
 }
