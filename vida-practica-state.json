@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 4,
+    "reel": 5,
     "story": 9,
     "carousel": 0
   },
@@ -2473,6 +2473,16 @@
       "asset": "04_Carruseles_e_historias/ig_historia_6_presupuesto_1080x1920.jpg",
       "status": "published",
       "media_id": "18131462722921036"
+    },
+    "2026-12-27:reel_1230": {
+      "key": "2026-12-27:reel_1230",
+      "date": "2026-12-27",
+      "slot": "reel_1230",
+      "kind": "reel",
+      "asset_index": 5,
+      "asset": "01_Videos_profesionales/V06_el_tomate_que_ibas_a_botar_v4_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
