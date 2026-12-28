@@ -2517,8 +2517,8 @@
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
       ],
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18097372139219680"
     }
   },
   "publications": [
@@ -3877,6 +3877,18 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "media_id": "18424936228084966"
+    },
+    {
+      "key": "2026-12-27:carousel_1900",
+      "kind": "carousel",
+      "asset": [
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_01.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_02.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_03.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
+      ],
+      "media_id": "18097372139219680"
     }
   ]
 }
