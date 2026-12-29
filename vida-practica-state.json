@@ -2567,8 +2567,8 @@
       "kind": "reel",
       "asset_index": 7,
       "asset": "01_Videos_profesionales/V08_el_domingo_que_ordena_tu_semana_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18114440192256816"
     }
   },
   "publications": [
@@ -3963,6 +3963,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
       "media_id": "18497840629128463"
+    },
+    {
+      "key": "2026-12-28:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V08_el_domingo_que_ordena_tu_semana_v4_1080x1920.mp4",
+      "media_id": "18114440192256816"
     }
   ]
 }
