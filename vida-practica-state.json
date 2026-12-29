@@ -2663,8 +2663,8 @@
       "kind": "story",
       "asset_index": 0,
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17926392318546472"
     }
   },
   "publications": [
@@ -4119,6 +4119,12 @@
       "kind": "reel",
       "asset": "01_Videos_profesionales/V10_127_recetas_en_el_bolsillo_v4_1080x1920.mp4",
       "media_id": "17923025079262662"
+    },
+    {
+      "key": "2026-12-29:story_1430",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
+      "media_id": "17926392318546472"
     }
   ]
 }
