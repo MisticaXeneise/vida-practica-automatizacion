@@ -2683,8 +2683,8 @@
       "kind": "story",
       "asset_index": 1,
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18403233877167061"
     }
   },
   "publications": [
@@ -4151,6 +4151,12 @@
       "kind": "reel",
       "asset": "amazon:velas",
       "media_id": "17931417888202350"
+    },
+    {
+      "key": "2026-12-30:story_2000",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
+      "media_id": "18403233877167061"
     }
   ]
 }
