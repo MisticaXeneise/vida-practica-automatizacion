@@ -2723,8 +2723,8 @@
       "kind": "reel",
       "asset_index": 1,
       "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18006942690102793"
     }
   },
   "publications": [
@@ -4215,6 +4215,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H05_lista_automatica_1080x1920.jpg",
       "media_id": "18140104036776020"
+    },
+    {
+      "key": "2026-12-30:reel_1230",
+      "kind": "reel",
+      "asset": "01_Videos_profesionales/V02_almuerzo_completo_en_40_minutos_v4_1080x1920.mp4",
+      "media_id": "18006942690102793"
     }
   ]
 }
