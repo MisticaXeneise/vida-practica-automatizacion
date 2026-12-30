@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_index": {
-    "reel": 9,
+    "reel": 0,
     "story": 1,
     "carousel": 2
   },
@@ -2685,6 +2685,16 @@
       "asset": "04_Carruseles_e_historias/H02_menu_de_la_semana_1080x1920.jpg",
       "status": "published",
       "media_id": "18403233877167061"
+    },
+    "2026-12-30:reel_2030": {
+      "key": "2026-12-30:reel_2030",
+      "date": "2026-12-30",
+      "slot": "reel_2030",
+      "kind": "reel",
+      "asset_index": 0,
+      "asset": "01_Videos_profesionales/B1_v3_Que_cocino_hoy_127_recetas_1080x1920.mp4",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
