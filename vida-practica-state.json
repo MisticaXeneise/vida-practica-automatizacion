@@ -2759,8 +2759,8 @@
         "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
         "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
       ],
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18142084939708057"
     }
   },
   "publications": [
@@ -4269,6 +4269,18 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/ig_historia_1_problema_1080x1920.jpg",
       "media_id": "18135916613510911"
+    },
+    {
+      "key": "2026-12-30:carousel_1900",
+      "kind": "carousel",
+      "asset": [
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_01.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_02.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_03.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_04.jpg",
+        "04_Carruseles_e_historias/C1_que_cocino_hoy_05.jpg"
+      ],
+      "media_id": "18142084939708057"
     }
   ]
 }
