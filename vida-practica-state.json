@@ -2855,8 +2855,8 @@
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
         "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
       ],
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "18083392799443181"
     }
   },
   "publications": [
@@ -4425,6 +4425,18 @@
       "kind": "story",
       "asset": "amazon:jabones",
       "media_id": "17940287196423115"
+    },
+    {
+      "key": "2026-12-31:carousel_1900",
+      "kind": "carousel",
+      "asset": [
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_01.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_02.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_03.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_04.jpg",
+        "04_Carruseles_e_historias/C2_como_funciona_4_pasos_05.jpg"
+      ],
+      "media_id": "18083392799443181"
     }
   ]
 }
