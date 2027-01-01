@@ -2839,8 +2839,8 @@
       "kind": "story",
       "asset_index": 9,
       "asset": "amazon:jabones",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17940287196423115"
     }
   },
   "publications": [
@@ -4403,6 +4403,12 @@
       "kind": "story",
       "asset": "04_Carruseles_e_historias/H01_que_cocino_hoy_1080x1920.jpg",
       "media_id": "18008988468001752"
+    },
+    {
+      "key": "2026-12-31:story_1900_thursday",
+      "kind": "story",
+      "asset": "amazon:jabones",
+      "media_id": "17940287196423115"
     }
   ]
 }
