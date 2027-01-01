@@ -2,7 +2,7 @@
   "schema_version": 1,
   "last_index": {
     "reel": 5,
-    "story": 3,
+    "story": 4,
     "carousel": 1
   },
   "reservations": {
@@ -2907,6 +2907,16 @@
       "asset": "01_Videos_profesionales/V06_el_tomate_que_ibas_a_botar_v4_1080x1920.mp4",
       "status": "published",
       "media_id": "18080502782784479"
+    },
+    "2027-01-01:story_1430": {
+      "key": "2027-01-01:story_1430",
+      "date": "2027-01-01",
+      "slot": "story_1430",
+      "kind": "story",
+      "asset_index": 4,
+      "asset": "04_Carruseles_e_historias/H06_para_tu_casa_1080x1920.jpg",
+      "status": "reserved",
+      "media_id": null
     }
   },
   "publications": [
