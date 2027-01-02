@@ -2971,8 +2971,8 @@
       "kind": "story",
       "asset_index": 7,
       "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
-      "status": "reserved",
-      "media_id": null
+      "status": "published",
+      "media_id": "17874602574659369"
     }
   },
   "publications": [
@@ -4619,6 +4619,12 @@
       "kind": "reel",
       "asset": "amazon:cosmetica-natural",
       "media_id": "18131896802295816"
+    },
+    {
+      "key": "2027-01-02:story_0900",
+      "kind": "story",
+      "asset": "04_Carruseles_e_historias/ig_historia_4_lista_1080x1920.jpg",
+      "media_id": "17874602574659369"
     }
   ]
 }
